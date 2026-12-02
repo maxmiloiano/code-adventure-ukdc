@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Adventure UKDC — Game Edukasi Pemrograman & Jelajah Kampus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+            <a href="#" class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400 font-extrabold text-slate-950 shadow-lg shadow-amber-400/20">
+                    &lt;/&gt;
+                </div>
+                <div>
+                    <span class="block text-base font-extrabold tracking-tight text-white">Code Adventure UKDC</span>
+                    <span class="block text-xs text-slate-400">Prodi Informatika • UKDC Surabaya</span>
+                </div>
+            </a>
+
+            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+                <a href="#tentang" class="transition hover:text-amber-400">Tentang Game</a>
+                <a href="#fitur" class="transition hover:text-amber-400">Fitur Utama</a>
+                <a href="#level" class="transition hover:text-amber-400">Alur Level</a>
+                <a href="#instalasi" class="transition hover:text-amber-400">Panduan Instal</a>
+            </nav>
+
+            <a href="#download" class="rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-300">
+                Unduh APK
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="tentang" class="hero-gradient relative overflow-hidden border-b border-slate-800/80 py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="grid items-center gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-7">
+                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-300">
+                        <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                        Versi Uji Coba Mahasiswa (Beta Testing v1.0)
+                    </div>
+
+                    <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                        Belajar Dasar Pemrograman Sambil Menjelajahi <span class="text-amber-400">Kampus UKDC</span>
+                    </h1>
+
+                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                        <strong>Code Adventure UKDC</strong> adalah game edukasi petualangan 2D berbasis Android yang mengajak siswa dan mahasiswa memahami konsep logika pemrograman dasar secara interaktif bersama para Dosen Informatika dan Staff PMB di lingkungan virtual Universitas Katolik Darma Cendika.
+                    </p>
+
+                    <div id="download" class="mt-8 flex flex-wrap items-center gap-4">
+                        <!-- Ganti href dengan link Google Drive / GitHub Release APK milikmu -->
+                        <a href="https://drive.google.com/" target="_blank" rel="noopener"
+                           class="inline-flex items-center gap-3 rounded-2xl bg-amber-400 px-6 py-4 text-base font-extrabold text-slate-950 shadow-xl shadow-amber-400/20 transition hover:-translate-y-0.5 hover:bg-amber-300">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                            </svg>
+                            Download APK Android (v1.0)
+                        </a>
+
+                        <a href="#instalasi"
+                           class="inline-flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/70 px-6 py-4 text-base font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
+                            Cara Instal di HP
+                        </a>
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap gap-6 text-xs text-slate-400">
+                        <span>📱 OS: Android 7.0+ (Nougat ke atas)</span>
+                        <span>📐 Orientasi: Landscape</span>
+                        <span>📦 Format: .APK (Direct Install)</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Info Ringkas Aplikasi -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Spesifikasi Aplikasi</p>
+                                <h2 class="mt-1 text-xl font-bold text-white">Informasi Build Testing</h2>
+                            </div>
+                            <span class="rounded-lg bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">Siap Uji Coba</span>
+                        </div>
+
+                        <dl class="mt-5 space-y-3.5 text-sm">
+                            <div class="flex justify-between border-b border-slate-800/70 pb-2.5">
+                                <dt class="text-slate-400">Nama Aplikasi</dt>
+                                <dd class="font-semibold text-white">Code Adventure UKDC</dd>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800/70 pb-2.5">
+                                <dt class="text-slate-400">Platform</dt>
+                                <dd class="font-semibold text-white">Android (Kotlin Native)</dd>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800/70 pb-2.5">
+                                <dt class="text-slate-400">Total Level</dt>
+                                <dd class="font-semibold text-white">6 Level Interaktif</dd>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-800/70 pb-2.5">
+                                <dt class="text-slate-400">Area Eksplorasi</dt>
+                                <dd class="font-semibold text-white">Gedung UKDC Lantai 1 – 9</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-slate-400">Pengembang</dt>
+                                <dd class="font-semibold text-white">Prodi Informatika UKDC</dd>
+                            </div>
+                        </dl>
+
+                        <div class="mt-6 rounded-2xl border border-blue-500/20 bg-blue-500/10 p-4 text-xs leading-relaxed text-blue-200">
+                            💡 <strong>Catatan Penguji:</strong> Setelah selesai mencoba semua level atau fitur, mohon isi kuesioner evaluasi pengalaman pengguna (UX) yang dibagikan oleh pengembang.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Utama Section -->
+    <section id="fitur" class="border-b border-slate-800/80 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Fitur Unggulan</span>
+                <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Apa Saja yang Ada di Dalam Game?</h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                    Dirancang memadukan simulasi lingkungan kampus nyata dengan pembelajaran logika pemrograman dasar secara bertahap.
+                </p>
+            </div>
+
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Fitur 1 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/15 text-2xl">🏛️</div>
+                    <h3 class="text-lg font-bold text-white">Eksplorasi Kampus UKDC 9 Lantai</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Jelajahi area kampus mulai dari Halaman Utama, Lobby Lt. 1, Ruang PMB, Lorong Bunda Maria, Kantin, Asrama, hingga Vidya Loka Lt. 2–9 menggunakan tangga maupun lift.
+                    </p>
+                </div>
+
+                <!-- Fitur 2 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-2xl">💬</div>
+                    <h3 class="text-lg font-bold text-white">Dialog RPG Interaktif & Info PMB</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Berinteraksi dengan Staff PMB (Clara Heranis Singal) untuk informasi pendaftaran mahasiswa baru UKDC serta para Dosen Informatika di ruang kelas dan laboratorium komputer.
+                    </p>
+                </div>
+
+                <!-- Fitur 3 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-2xl">📘</div>
+                    <h3 class="text-lg font-bold text-white">Modul Materi Pemrograman Terstruktur</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Dilengkapi halaman materi pembelajaran ringkas yang mudah dipahami pemula: Variabel, Tipe Data, Operator, Percabangan (If-Else), dan Perulangan (Looping).
+                    </p>
+                </div>
+
+                <!-- Fitur 4 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/15 text-2xl">🧩</div>
+                    <h3 class="text-lg font-bold text-white">Tantangan Kuis & Sistem Bintang</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Uji pemahaman setelah membaca materi melalui 5 soal tantangan pemrograman di tiap level, lengkap dengan fitur petunjuk dan penilaian bintang (1–3 bintang).
+                    </p>
+                </div>
+
+                <!-- Fitur 5 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/15 text-2xl">🕹️</div>
+                    <h3 class="text-lg font-bold text-white">Kontrol Virtual Joystick & Aksi</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Kendalikan karakter mahasiswa secara leluasa dengan virtual joystick 360°, tombol lari (sprint), lompat, serta tombol interaksi ruangan yang responsif.
+                    </p>
+                </div>
+
+                <!-- Fitur 6 -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-2xl">⚙️</div>
+                    <h3 class="text-lg font-bold text-white">Pengaturan Audio & Kecepatan Gerak</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Sesuaikan musik latar (BGM), efek suara (SFX), serta kecepatan berjalan karakter sesuai kenyamanan bermain melalui menu Pengaturan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Level Section -->
+    <section id="level" class="border-b border-slate-800/80 bg-slate-900/30 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Kurikulum Permainan</span>
+                <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">6 Level Petualangan Belajar</h2>
+            </div>
+
+            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 1 • EKSPLORASI</span>
+                    <h3 class="mt-1 font-bold text-white">Petualangan Dimulai</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Mengenal kontrol dasar & menjelajahi seluruh lantai Gedung UKDC (Lt. 1 – Lt. 9) serta berinteraksi dengan Staff PMB.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 2 • VL 4C (BU FENCY)</span>
+                    <h3 class="mt-1 font-bold text-white">Mengenal Variabel</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Memahami cara menyimpan dan mengelola nilai data di dalam memori program.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 3 • VL 4H (PAK STEPHANUS)</span>
+                    <h3 class="mt-1 font-bold text-white">Dunia Tipe Data</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Mengenal perbedaan tipe data Integer, Float/Double, String, dan Boolean.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 4 • VL 4I (PAK ANDRE)</span>
+                    <h3 class="mt-1 font-bold text-white">Tantangan Operator</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Menggunakan operator aritmetika, perbandingan, dan logika dalam komputasi.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 5 • VL 4J (BU YULIA)</span>
+                    <h3 class="mt-1 font-bold text-white">Gerbang Percabangan</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Membangun alur pengambilan keputusan program menggunakan struktur If - Else.</p>
+                </div>
+                <div class="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+                    <span class="text-xs font-bold text-amber-400">LEVEL 6 • VL 4K (PAK RYAN)</span>
+                    <h3 class="mt-1 font-bold text-white">Perulangan Tanpa Akhir</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Mengotomatisasi eksekusi kode secara efisien menggunakan perulangan For dan While.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panduan Instalasi Section -->
+    <section id="instalasi" class="py-20">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+            <div class="text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Panduan Pengguna</span>
+                <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Cara Menginstal Code Adventure UKDC</h2>
+                <p class="mt-3 text-sm text-slate-400 sm:text-base">
+                    Karena aplikasi masih dalam tahap pengujian (belum dirilis di Google Play Store), ikuti 4 langkah mudah berikut untuk memasangnya di HP Android Anda:
+                </p>
+            </div>
+
+            <div class="mt-12 space-y-4">
+                <div class="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 font-extrabold text-slate-950">1</div>
+                    <div>
+                        <h3 class="font-bold text-white">Unduh File APK</h3>
+                        <p class="mt-1 text-sm text-slate-400">Klik tombol <strong>"Download APK Android"</strong> di bagian atas halaman ini dan tunggu hingga file <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">CodeAdventureUKDC.apk</code> selesai terunduh.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 font-extrabold text-slate-950">2</div>
+                    <div>
+                        <h3 class="font-bold text-white">Buka File APK dari Pengelola File / Browser</h3>
+                        <p class="mt-1 text-sm text-slate-400">Buka notifikasi unduhan selesai di browser (Chrome) atau masuk ke aplikasi <strong>File Manager → folder Download</strong>, lalu ketuk file APK tersebut.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 font-extrabold text-slate-950">3</div>
+                    <div>
+                        <h3 class="font-bold text-white">Izinkan Instalasi dari Sumber Tidak Dikenal</h3>
+                        <p class="mt-1 text-sm text-slate-400">Jika muncul peringatan keamanan Android, pilih <strong>Setelan (Settings)</strong> → aktifkan opsi <strong>"Izinkan dari sumber ini" (Allow from this source)</strong>, lalu tekan kembali.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-400 font-extrabold text-slate-950">4</div>
+                    <div>
+                        <h3 class="font-bold text-white">Instal & Mulai Bermain</h3>
+                        <p class="mt-1 text-sm text-slate-400">Tekan tombol <strong>Instal</strong>, tunggu proses pemasangan selesai, lalu buka aplikasi <strong>Code Adventure UKDC</strong> (otomatis berjalan dalam tampilan layar mendatar/landscape).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-10 text-center text-xs text-slate-500">
+        <div class="mx-auto max-w-6xl px-4">
+            <p class="font-semibold text-slate-300">Code Adventure UKDC — Media Pembelajaran Pemrograman Dasar</p>
+            <p class="mt-1">Program Studi Informatika • Universitas Katolik Darma Cendika, Surabaya</p>
+        </div>
+    </footer>
+
+</body>
+</html>
