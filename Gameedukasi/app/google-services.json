@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "676294861236",
+    "project_id": "code-adventure-ukdc",
+    "storage_bucket": "code-adventure-ukdc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:676294861236:android:7e3f11b38a70d6b950d2e1",
+        "android_client_info": {
+          "package_name": "com.example.gameedukasi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC1fR5nDnZR-Tlge3M2oJ5nP2wNXSCPZGE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

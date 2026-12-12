@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_menu_utama"
+    tools:context=".InformasiUKDCActivity">
+
+    <!-- Header Bar Bergaya Game -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="20dp"
+        android:background="#CC0D47A1"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBackInfo"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_back_button"
+            android:contentDescription="Kembali"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_arrow_back_clean" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="INFORMASI PRODI INFORMATIKA UKDC"
+            android:textColor="#FFC107"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
+
+    <!-- Konten Scrollable -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintTop_toBottomOf="@id/headerBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+
+            <!-- Card 1: Tentang Prodi (Pesan Pemandu Game) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E6101D25"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎮 Tentang Program Studi Informatika"
+                    android:textColor="#00E676"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Program Studi Informatika Universitas Katolik Darma Cendika (UKDC) berfokus pada pengembangan perangkat lunak, kecerdasan buatan (AI), rekayasa web &amp; mobile, serta pengembangan game edukasi. Kurikulum dirancang hands-on untuk mempersiapkan lulusan menjadi Software Engineer, Game Developer, dan Data Scientist yang kompeten dan berintegritas."
+                    android:textColor="#ECEFF1"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+
+            <!-- Card 2: Konsentrasi Full Stack Engineering -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E60288D1"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💻 Konsentrasi 1: Full Stack Engineering"
+                    android:textColor="#FFEB3B"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Salah satu konsentrasi di Program Studi Ilmu Informatika UKDC adalah Full Stack Engineering, dimana konsentrasi ini memiliki kompetensi dan fokus pada tahapan pembangunan dan pengembangan software berbasis web. Dalam konsentrasi ini dipelajari mengenai front-end development, back-end development, database management, dan manajemen proyek teknologi informasi."
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚀 Profil Lulusan:\nFront-End Developer, Back-End Developer, Full Stack Developer, Database Administrator, dan TechnoPreneur."
+                    android:textColor="#E0F7FA"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
+            <!-- Card 3: Konsentrasi AI Engineering -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E67B1FA2"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🤖 Konsentrasi 2: AI Engineering"
+                    android:textColor="#FFEB3B"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Salah satu konsentrasi di Program Studi Ilmu Informatika UKDC adalah AI Engineering, dimana konsentrasi ini memiliki kompetensi dan fokus pada tahapan pembangunan dan pengembangan software berbasis kecerdasan buatan. Dalam konsentrasi ini dipelajari mengenai machine learning, deep learning, computer vision, natural language processing, dan manajemen proyek teknologi informasi."
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎯 Profil Lulusan:\nData Scientist, Machine Learning Engineer, AI Engineer, Computer Vision Engineer, NLP Engineer, dan TechnoPreneur."
+                    android:textColor="#F3E5F5"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
+            <!-- Card 4: Mata Kuliah Unggulan -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E6101D25"
+                android:padding="14dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📚 Mata Kuliah Unggulan"
+                    android:textColor="#FF9800"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="• Algoritma &amp; Pemrograman (Python, C++, Java)\n• Pemrograman Web (Laravel, PHP, JavaScript)\n• Pemrograman Mobile &amp; Game Development (Android Kotlin, Unity)\n• Kecerdasan Buatan &amp; Machine Learning (IndoBERT, PyTorch)\n• Basis Data &amp; Rekayasa Perangkat Lunak\n• Keamanan Informasi &amp; Jaringan Komputer"
+                    android:textColor="#ECEFF1"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+
+            <!-- Card 5: Fasilitas Kampus UKDC -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#E6101D25"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏛️ Fasilitas Kampus UKDC"
+                    android:textColor="#00BCD4"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="• Laboratorium Komputer &amp; Informatika (Lt. 4)\n• Pusat Sistem &amp; Teknologi Informasi / PUSTIK (Lt. 4)\n• Hall &amp; Ruang Pertemuan Vidya Loka (Lt. 2 &amp; Lt. 3)\n• Kapel St. Agnes &amp; Ruang Sakristi (Lt. 2)\n• Lapangan Olahraga &amp; Tribun Kampus (Lt. 8 &amp; Lt. 9)\n• Akses Lift Utama Gedung (Lt. 1 - Lt. 9)"
+                    android:textColor="#ECEFF1"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
