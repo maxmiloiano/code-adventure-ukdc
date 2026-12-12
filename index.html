@@ -28,9 +28,10 @@
                 </div>
             </a>
 
-            <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+            <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
                 <a href="#tentang" class="transition hover:text-amber-400">Tentang Game</a>
                 <a href="#fitur" class="transition hover:text-amber-400">Fitur Utama</a>
+                <a href="#tampilan" class="transition hover:text-amber-400">Tampilan Game</a>
                 <a href="#level" class="transition hover:text-amber-400">Alur Level</a>
                 <a href="#instalasi" class="transition hover:text-amber-400">Panduan Instal</a>
             </nav>
@@ -48,7 +49,7 @@
                 <div class="lg:col-span-7">
                     <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-semibold text-amber-300">
                         <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                        Versi Uji Coba Mahasiswa (Beta Testing v1.0)
+                        Versi Uji Coba Mahasiswa (Beta Testing v1.1)
                     </div>
 
                     <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
@@ -65,7 +66,7 @@
                             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
                             </svg>
-                            Download APK Android (v1.0)
+                            Download APK Android (v1.1)
                         </a>
 
                         <a href="#instalasi"
@@ -131,21 +132,30 @@
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Fitur Unggulan</span>
                 <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Apa Saja yang Ada di Dalam Game?</h2>
                 <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-                    Dirancang memadukan simulasi lingkungan kampus nyata dengan pembelajaran logika pemrograman dasar secara bertahap.
+                    Dirancang memadukan sistem akun pemain, simulasi lingkungan kampus nyata, informasi program studi, serta pembelajaran logika pemrograman dasar secara bertahap.
                 </p>
             </div>
 
-            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                <!-- Fitur 1 -->
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Fitur 1: Sistem Login & Registrasi -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
-                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/15 text-2xl">🏛️</div>
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-400/15 text-2xl">🔐</div>
+                    <h3 class="text-lg font-bold text-white">Sistem Akun (Login & Registrasi)</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                        Dilengkapi halaman <strong>Masuk ke Akun (Login)</strong>, <strong>Buat Akun Baru (Registrasi)</strong> menggunakan nama lengkap dan email UKDC, serta fitur pemulihan <em>Lupa Password</em>.
+                    </p>
+                </div>
+
+                <!-- Fitur 2: Eksplorasi Kampus -->
+                <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-2xl">🏛️</div>
                     <h3 class="text-lg font-bold text-white">Eksplorasi Kampus UKDC 9 Lantai</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
                         Jelajahi area kampus mulai dari Halaman Utama, Lobby Lt. 1, Ruang PMB, Lorong Bunda Maria, Kantin, Asrama, hingga Vidya Loka Lt. 2–9 menggunakan tangga maupun lift.
                     </p>
                 </div>
 
-                <!-- Fitur 2 -->
+                <!-- Fitur 3: Dialog RPG & Info PMB -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-2xl">💬</div>
                     <h3 class="text-lg font-bold text-white">Dialog RPG Interaktif & Info PMB</h3>
@@ -154,59 +164,238 @@
                     </p>
                 </div>
 
-                <!-- Fitur 3 -->
+                <!-- Fitur 4: Modul Materi -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-2xl">📘</div>
                     <h3 class="text-lg font-bold text-white">Modul Materi Pemrograman Terstruktur</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Dilengkapi halaman materi pembelajaran ringkas yang mudah dipahami pemula: Variabel, Tipe Data, Operator, Percabangan (If-Else), dan Perulangan (Looping).
+                        Dilengkapi halaman <strong>Materi Pembelajaran Pemrograman</strong> berisi 5 bab utama: Variabel, Tipe Data, Operator, Percabangan, dan Perulangan lengkap dengan contoh kode.
                     </p>
                 </div>
 
-                <!-- Fitur 4 -->
+                <!-- Fitur 5: Pilihan Level & Tantangan -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/15 text-2xl">🧩</div>
-                    <h3 class="text-lg font-bold text-white">Tantangan Kuis & Sistem Bintang</h3>
+                    <h3 class="text-lg font-bold text-white">6 Level Tantangan & Sistem Bintang</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Uji pemahaman setelah membaca materi melalui 5 soal tantangan pemrograman di tiap level, lengkap dengan fitur petunjuk dan penilaian bintang (1–3 bintang).
+                        Uji pemahaman melalui 6 tahapan level bertingkat dengan kuis pemrograman di tiap level, sistem pembukaan kunci level berurutan, akumulasi total poin, serta penilaian 1–3 bintang.
                     </p>
                 </div>
 
-                <!-- Fitur 5: Leaderboard -->
+                <!-- Fitur 6: Leaderboard -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-500/15 text-2xl">🏆</div>
                     <h3 class="text-lg font-bold text-white">Leaderboard Peringkat Pemain</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Pantau posisi peringkatmu dibandingkan pemain lain berdasarkan akumulasi total poin dan perolehan bintang dari seluruh level yang telah diselesaikan.
+                        Dilengkapi podium 3 besar (Juara 1, 2, dan 3), daftar peringkat pemain lengkap dengan indikator posisi pemain saat ini, serta tombol cepat <strong>Screenshot Peringkat</strong>.
                     </p>
                 </div>
 
-                <!-- Fitur 6: Profil Pemain & Riwayat Misi -->
+                <!-- Fitur 7: Profil Pemain & Riwayat Misi -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/15 text-2xl">🪪</div>
                     <h3 class="text-lg font-bold text-white">Profil Pemain & Riwayat Misi</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Lihat ringkasan data akun pemain serta buka menu <strong>Riwayat Misi</strong> untuk mengecek daftar misi yang sudah berhasil diselesaikan pada setiap level.
+                        Menampilkan avatar karakter, status verifikasi akun, statistik Total Poin, Level, Persentase Progres, Peringkat, status kunci tiap level, serta menu <strong>Riwayat Misi</strong> yang telah diselesaikan.
                     </p>
                 </div>
 
-                <!-- Fitur 7 -->
+                <!-- Fitur 8: Informasi Prodi Informatika UKDC -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
-                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/15 text-2xl">🕹️</div>
-                    <h3 class="text-lg font-bold text-white">Kontrol Virtual Joystick & Aksi</h3>
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-500/15 text-2xl">🎓</div>
+                    <h3 class="text-lg font-bold text-white">Informasi Prodi Ilmu Informatika</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Kendalikan karakter mahasiswa secara leluasa dengan virtual joystick 360°, tombol lari (sprint), lompat, serta tombol interaksi ruangan yang responsif.
+                        Mengenal profil Program Studi Informatika UKDC, pilihan bidang peminatan seperti <strong>Full Stack Engineering</strong> dan <strong>AI Engineering</strong>, serta prospek karier lulusan.
                     </p>
                 </div>
 
-                <!-- Fitur 8 -->
+                <!-- Fitur 9: Kontrol & Pengaturan Game -->
                 <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 transition hover:border-amber-400/50">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-2xl">⚙️</div>
-                    <h3 class="text-lg font-bold text-white">Pengaturan Audio & Kecepatan Gerak</h3>
+                    <h3 class="text-lg font-bold text-white">Kontrol Joystick & Pengaturan Game</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-400">
-                        Sesuaikan musik latar (BGM), efek suara (SFX), serta kecepatan berjalan karakter sesuai kenyamanan bermain melalui menu Pengaturan.
+                        Kendalikan karakter dengan virtual joystick 360° dan atur sakelar/volume Musik Latar (BGM), Efek Suara (SFX), kecepatan gerak karakter, hingga fitur <strong>Reset Progress Level</strong>.
                     </p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tampilan Layar & Fitur Interaktif Section (9 Foto Screenshot Asli) -->
+    <section id="tampilan" class="border-b border-slate-800/80 bg-slate-900/20 py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Galeri Antarmuka Aplikasi</span>
+                <h2 class="mt-2 text-2xl font-extrabold text-white sm:text-3xl">9 Tampilan Fitur di Dalam Code Adventure</h2>
+                <p class="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                    Tangkapan layar asli setiap halaman menu di dalam aplikasi Android Code Adventure UKDC. Klik gambar untuk memperbesar.
+                </p>
+            </div>
+
+            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                <!-- 1. Tampilan Login -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-400">01 • AUTENTIKASI</span>
+                            <span class="text-xs text-slate-500">LoginActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Login (Masuk ke Akun)</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Halaman gerbang masuk pemain menggunakan <strong>Email</strong> dan <strong>Password</strong> (dengan tombol tampil/sembunyikan sandi), dilengkapi tautan <em>Lupa Password?</em> dan akses ke halaman registrasi.
+                        </p>
+                    </div>
+                    <img src="images/login.jpeg"
+                         alt="Tampilan Login Code Adventure UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 2. Tampilan Register -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-400">02 • PENDAFTARAN</span>
+                            <span class="text-xs text-slate-500">RegisterActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Register (Buat Akun Baru)</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Formulir pembuatan akun pemain baru dengan input <strong>Nama Lengkap</strong>, <strong>Email UKDC</strong> (<code class="text-amber-300">@student.ukdc.ac.id</code>), <strong>Password</strong>, dan <strong>Konfirmasi Password</strong>.
+                        </p>
+                    </div>
+                    <img src="images/register.jpeg"
+                         alt="Tampilan Register Code Adventure UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 3. Halaman Main Menu Game -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-blue-500/15 px-2.5 py-1 text-xs font-bold text-blue-400">03 • MENU UTAMA</span>
+                            <span class="text-xs text-slate-500">MainMenuActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Halaman Main Menu Game</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Berlatar ilustrasi Gedung UKDC dengan tombol cepat audio (BGM/SFX) di kanan atas serta 7 navigasi utama: <strong>Mulai Permainan</strong>, <strong>Materi</strong>, <strong>Leaderboard</strong>, <strong>Profil Pemain</strong>, <strong>Informasi UKDC</strong>, <strong>Pengaturan</strong>, dan <strong>Keluar</strong>.
+                        </p>
+                    </div>
+                    <img src="images/main-menu.jpeg"
+                         alt="Halaman Main Menu Code Adventure UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 4. Tampilan Pilihan Level -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-400">04 • PILIH LEVEL</span>
+                            <span class="text-xs text-slate-500">SelectLevelActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Pilihan Level</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Muncul setelah menekan <em>Mulai Permainan</em>. Menampilkan indikator <strong>Total Poin</strong> di pojok kanan atas, daftar Level 1–6 beserta deskripsi misi, status gembok level terkunci, dan perolehan 3 bintang (☆☆☆).
+                        </p>
+                    </div>
+                    <img src="images/pilih-level.jpeg"
+                         alt="Tampilan Pilihan Level Code Adventure UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 5. Tampilan Materi Pemrograman -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-400">05 • MODUL BELAJAR</span>
+                            <span class="text-xs text-slate-500">MateriActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Materi Pemrograman</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Panel kiri menampilkan <strong>Daftar Bab</strong> (1. Variabel, 2. Tipe Data, 3. Operator, 4. Percabangan, 5. Perulangan), sementara panel kanan memuat penjelasan konsep, kotak <strong>Contoh Kode</strong>, poin ringkasan, dan tombol navigasi <em>Sebelumnya / Selanjutnya</em>.
+                        </p>
+                    </div>
+                    <img src="images/materi.jpeg"
+                         alt="Tampilan Materi Pembelajaran Pemrograman"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 6. Tampilan Leaderboard -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-yellow-500/15 px-2.5 py-1 text-xs font-bold text-yellow-400">06 • PERINGKAT</span>
+                            <span class="text-xs text-slate-500">LeaderboardActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Leaderboard</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Menampilkan podium juara 1, 2, dan 3 beserta total poin masing-masing, tabel peringkat seluruh pemain yang menyorot baris akun pemain aktif, bar status <strong>Peringkat Saya & Total Poin</strong>, serta fitur <strong>Screenshot Peringkat</strong>.
+                        </p>
+                    </div>
+                    <img src="images/leaderboard.jpeg"
+                         alt="Tampilan Leaderboard Peringkat Pemain"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 7. Tampilan Profil Pemain -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 text-xs font-bold text-indigo-400">07 • PROFIL & RIWAYAT</span>
+                            <span class="text-xs text-slate-500">ProfileActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Profil Pemain</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Memuat avatar karakter, tombol edit profil, nama lengkap, email terverifikasi, kartu statistik (<strong>Total Poin</strong>, <strong>Level</strong>, <strong>Progres %</strong>, <strong>Peringkat</strong>), kotak status <strong>Progres Level 1–6</strong>, serta tombol <strong>Riwayat Misi</strong> yang menampilkan daftar misi selesai pada tiap level.
+                        </p>
+                    </div>
+                    <img src="images/profil-pemain.jpeg"
+                         alt="Tampilan Profil Pemain dan Riwayat Misi"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 8. Tampilan Informasi Prodi Ilmu Informatika -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-teal-500/15 px-2.5 py-1 text-xs font-bold text-teal-400">08 • AKADEMIK UKDC</span>
+                            <span class="text-xs text-slate-500">InformasiUKDCActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Informasi Prodi Ilmu Informatika</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Menjelaskan gambaran kurikulum <em>hands-on</em> Prodi Informatika UKDC serta rincian konsentrasi keahlian seperti <strong>Konsentrasi 1: Full Stack Engineering</strong> dan <strong>Konsentrasi 2: AI Engineering</strong> beserta profil lulusannya.
+                        </p>
+                    </div>
+                    <img src="images/info-prodi.jpeg"
+                         alt="Tampilan Informasi Program Studi Ilmu Informatika UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
+                <!-- 9. Tampilan Pengaturan Game -->
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg transition hover:border-amber-400/50">
+                    <div>
+                        <div class="mb-3 flex items-center justify-between">
+                            <span class="rounded-md bg-cyan-500/15 px-2.5 py-1 text-xs font-bold text-cyan-400">09 • KONFIGURASI</span>
+                            <span class="text-xs text-slate-500">SettingsActivity</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tampilan Pengaturan Game</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                            Menyediakan kontrol sakelar dan slider volume untuk <strong>Musik Latar (BGM)</strong> dan <strong>Efek Suara (SFX)</strong>, pilihan <strong>Kecepatan Gerak Karakter</strong> (Santai, Normal, Cepat), tombol <strong>Reset Progress Level</strong>, dan info <strong>Tentang Code Adventure</strong>.
+                        </p>
+                    </div>
+                    <img src="images/pengaturan.jpeg"
+                         alt="Tampilan Pengaturan Game Code Adventure UKDC"
+                         onclick="openLightbox(this.src, this.alt)"
+                         class="mt-4 h-44 w-full cursor-zoom-in rounded-xl border border-slate-800 object-cover transition hover:opacity-90" />
+                </div>
+
             </div>
         </div>
     </section>
@@ -308,6 +497,33 @@
             <p class="mt-1">Program Studi Informatika • Universitas Katolik Darma Cendika, Surabaya</p>
         </div>
     </footer>
+
+    <!-- Modal Lightbox untuk Memperbesar Gambar Screenshot -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm">
+        <div class="relative max-w-4xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 rounded-lg bg-slate-800 px-3 py-1 text-xs font-bold text-white hover:bg-amber-400 hover:text-slate-950">
+                ✕ Tutup
+            </button>
+            <img id="lightboxImg" src="" alt="" class="max-h-[80vh] w-auto rounded-2xl border border-slate-700 shadow-2xl" />
+            <p id="lightboxCaption" class="mt-3 text-center text-sm font-semibold text-slate-200"></p>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox(src, alt) {
+            const modal = document.getElementById('lightboxModal');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = alt;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
 
 </body>
 </html>
