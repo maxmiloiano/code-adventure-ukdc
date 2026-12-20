@@ -44,6 +44,7 @@ class TantanganActivity : AppCompatActivity() {
     private var currentQuestionIndex = 0
     private var selectedOptionIndex = -1
     private var correctCount = 0
+    private var answers = IntArray(0)          // jawaban pemain per soal (-1 = tidak dijawab)
 
     private var questionTimer: CountDownTimer? = null
     private var isTimeUp = false
@@ -136,6 +137,8 @@ class TantanganActivity : AppCompatActivity() {
                 renderCurrentQuestion()
             } else {
                 questionTimer?.cancel()
+                QuizReview.save(this, selectedLevel, questions, answers)   // untuk halaman Pembahasan
+                QuizReview.syncUp(selectedLevel, questions, answers, correctCount) // simpan ke database
                 intent.putExtra("QUIZ_CORRECT_COUNT", correctCount)
                 intent.putExtra("QUIZ_TOTAL_COUNT", questions.size)
                 setResult(RESULT_OK, intent)
@@ -161,7 +164,9 @@ class TantanganActivity : AppCompatActivity() {
         btnLoadingBack.visibility = View.GONE
         tvLoadingText.text = "Memuat soal tantangan..."
 
-        QuizRepository.load(this, selectedLevel) { result ->
+        // Tiap Game Over di level ini menaikkan LEVEL_n_ATTEMPT -> pemain mendapat set soal berikutnya
+        val attempt = getSharedPreferences("GamePrefs", MODE_PRIVATE).getInt("LEVEL_${selectedLevel}_ATTEMPT", 0)
+        QuizRepository.load(this, selectedLevel, attempt) { result ->
             if (isFinishing || isDestroyed) return@load
             if (result.questions.isEmpty()) {
                 progressLoading.visibility = View.GONE
@@ -170,13 +175,17 @@ class TantanganActivity : AppCompatActivity() {
                 return@load
             }
             questions = result.questions
+            answers = IntArray(questions.size) { -1 }
             currentQuestionIndex = 0
             correctCount = 0
             loadingOverlay.visibility = View.GONE
-            if (result.source != QuizSource.SERVER) {
+            if (result.source != QuizSource.SERVER && result.reason != QuizReason.NONE) {
                 val msg = when (result.reason) {
                     QuizReason.EMPTY ->
-                        "Soal belum ada di database (koleksi quiz_questions kosong). Memakai soal cadangan di aplikasi."
+                        if (result.detail.contains("PERMISSION_DENIED", ignoreCase = true))
+                            "Soal belum ada di database. Login sekali dengan akun admin agar soal terisi otomatis."
+                        else
+                            "Soal belum ada di database. Memakai soal cadangan di aplikasi."
                     QuizReason.TIMEOUT ->
                         "Koneksi ke database lambat. Memakai soal tersimpan di perangkat."
                     QuizReason.ERROR ->
@@ -312,6 +321,7 @@ class TantanganActivity : AppCompatActivity() {
     private fun checkCurrentAnswer() {
         val q = questions[currentQuestionIndex]
         val isCorrect = (selectedOptionIndex == q.correctIndex)
+        answers[currentQuestionIndex] = selectedOptionIndex
 
         if (isCorrect) {
             correctCount++

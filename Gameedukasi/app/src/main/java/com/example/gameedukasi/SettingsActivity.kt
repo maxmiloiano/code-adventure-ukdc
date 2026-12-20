@@ -152,9 +152,12 @@ class SettingsActivity : AppCompatActivity() {
                 for (level in 1..6) {
                     putInt("LEVEL_${level}_STARS", 0)
                     putInt("LEVEL_${level}_POINTS", 0)
+                    putLong("LEVEL_${level}_DONE_AT", 0L)
+                    putInt("LEVEL_${level}_ATTEMPT", 0)
                 }
                 apply()
             }
+            QuizReview.clearAll(this)      // hapus jawaban Tantangan (di HP dan di database)
             ProgressManager.syncUp(this)   // TAMBAHAN: kirim progres yang sudah direset ke Firestore
             dialog.dismiss()
             Toast.makeText(this, "Progress berhasil direset ke Level 1!", Toast.LENGTH_SHORT).show()

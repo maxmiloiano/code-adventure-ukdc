@@ -12,7 +12,8 @@
       ],
       "correctIndex": 1,
       "hint": "Gunakan tipe data String untuk menyimpan teks.",
-      "explanation": "Tipe data String digunakan untuk menyimpan teks atau karakter.\nJadi, deklarasi yang benar adalah:\nString nama = \"Ricky\";"
+      "explanation": "Tipe data String digunakan untuk menyimpan teks atau karakter.\nJadi, deklarasi yang benar adalah:\nString nama = \"Ricky\";",
+      "set": 1
     },
     {
       "level": 2,
@@ -26,7 +27,8 @@
       ],
       "correctIndex": 1,
       "hint": "Ingat analogi kotak penyimpanan berlabel dari penjelasan Bu Fency.",
-      "explanation": "Variabel berfungsi sebagai wadah berlabel di memori komputer untuk menyimpan data atau nilai yang bisa diakses maupun diperbarui selama program berjalan."
+      "explanation": "Variabel berfungsi sebagai wadah berlabel di memori komputer untuk menyimpan data atau nilai yang bisa diakses maupun diperbarui selama program berjalan.",
+      "set": 1
     },
     {
       "level": 2,
@@ -40,7 +42,8 @@
       ],
       "correctIndex": 2,
       "hint": "Nama variabel tidak boleh diawali angka, tidak boleh memakai spasi, dan bukan kata kunci bahasa.",
-      "explanation": "Penamaan camelCase seperti nilaiMahasiswa valid karena diawali huruf dan tanpa spasi."
+      "explanation": "Penamaan camelCase seperti nilaiMahasiswa valid karena diawali huruf dan tanpa spasi.",
+      "set": 1
     },
     {
       "level": 2,
@@ -54,7 +57,8 @@
       ],
       "correctIndex": 2,
       "hint": "Nilai di dalam variabel akan tertimpa oleh nilai terbaru yang diberikan.",
-      "explanation": "Variabel bersifat dinamis (mutable), sehingga perintah skor = 25; menggantikan nilai lama (10) menjadi 25."
+      "explanation": "Variabel bersifat dinamis (mutable), sehingga perintah skor = 25; menggantikan nilai lama (10) menjadi 25.",
+      "set": 1
     },
     {
       "level": 2,
@@ -68,7 +72,158 @@
       ],
       "correctIndex": 1,
       "hint": "Gunakan tipe data bilangan bulat (integer) tanpa tanda petik.",
-      "explanation": "Angka 19 adalah bilangan bulat, sehingga deklarasi variabel yang tepat adalah int umur = 19;."
+      "explanation": "Angka 19 adalah bilangan bulat, sehingga deklarasi variabel yang tepat adalah int umur = 19;.",
+      "set": 1
+    },
+    {
+      "level": 2,
+      "set": 2,
+      "order": 1,
+      "question": "Perhatikan kode berikut:\nint usia = 20;\nusia = usia + 1;\nBerapakah nilai usia sekarang?",
+      "options": [
+        "21",
+        "20",
+        "Terjadi error",
+        "1"
+      ],
+      "correctIndex": 0,
+      "hint": "Nilai lama dipakai untuk menghitung nilai baru.",
+      "explanation": "Awalnya usia = 20. Baris kedua menghitung 20 + 1 = 21 lalu menyimpannya kembali ke usia, jadi nilai usia sekarang 21."
+    },
+    {
+      "level": 2,
+      "set": 2,
+      "order": 2,
+      "question": "Manakah pernyataan tentang penamaan variabel yang SALAH?",
+      "options": [
+        "Nama variabel bersifat case sensitive (huruf besar dan kecil dibedakan)",
+        "Nama variabel boleh mengandung spasi",
+        "Nama variabel tidak boleh diawali angka",
+        "Nama variabel sebaiknya menggambarkan isi datanya"
+      ],
+      "correctIndex": 1,
+      "hint": "Cari aturan yang melanggar penulisan identifier.",
+      "explanation": "Nama variabel tidak boleh mengandung spasi. Gunakan gaya seperti namaMahasiswa atau nama_mahasiswa."
+    },
+    {
+      "level": 2,
+      "set": 2,
+      "order": 3,
+      "question": "Apa yang dimaksud dengan inisialisasi variabel?",
+      "options": [
+        "Memberikan nilai awal pada variabel saat dibuat",
+        "Mengubah tipe data variabel",
+        "Menutup program yang sedang berjalan",
+        "Menghapus nilai variabel"
+      ],
+      "correctIndex": 0,
+      "hint": "Kata 'inisial' berarti awal.",
+      "explanation": "Inisialisasi adalah pemberian nilai awal ketika variabel dideklarasikan, misalnya int skor = 0;"
+    },
+    {
+      "level": 2,
+      "set": 2,
+      "order": 4,
+      "question": "Diberikan kode: String kota = \"Surabaya\"; Maka 'kota' adalah...",
+      "options": [
+        "Nama variabel bertipe String yang berisi \"Surabaya\"",
+        "Nama tipe data",
+        "Perintah perulangan",
+        "Nilai bertipe angka"
+      ],
+      "correctIndex": 0,
+      "hint": "Perhatikan bagian di depan tanda sama dengan.",
+      "explanation": "String adalah tipe datanya, kota adalah nama variabelnya, dan \"Surabaya\" adalah nilai yang disimpan."
+    },
+    {
+      "level": 2,
+      "set": 2,
+      "order": 5,
+      "question": "Mengapa variabel perlu dideklarasikan sebelum dipakai?",
+      "options": [
+        "Agar tampilan layar berubah warna",
+        "Supaya nilai variabel otomatis terhapus",
+        "Agar program berjalan lebih lambat",
+        "Agar komputer menyediakan tempat di memori dengan nama dan tipe data tertentu"
+      ],
+      "correctIndex": 3,
+      "hint": "Ingat analogi kotak berlabel yang harus disiapkan dulu.",
+      "explanation": "Deklarasi memberi tahu komputer untuk menyiapkan ruang di memori lengkap dengan nama dan tipe data, sehingga variabel dapat dipakai dengan benar."
+    },
+    {
+      "level": 2,
+      "set": 3,
+      "order": 1,
+      "question": "Perhatikan kode berikut:\nint a = 5;\nint b = a;\na = 9;\nBerapakah nilai b sekarang?",
+      "options": [
+        "14",
+        "5",
+        "9",
+        "0"
+      ],
+      "correctIndex": 1,
+      "hint": "b hanya menyalin nilai a pada saat baris kedua dijalankan.",
+      "explanation": "b menyalin nilai a yang saat itu 5. Setelah itu a diubah menjadi 9, tetapi b tetap 5."
+    },
+    {
+      "level": 2,
+      "set": 3,
+      "order": 2,
+      "question": "Nama variabel manakah yang paling baik untuk menyimpan jumlah mahasiswa?",
+      "options": [
+        "jumlahMahasiswa",
+        "x",
+        "1jumlah",
+        "jumlah mahasiswa"
+      ],
+      "correctIndex": 0,
+      "hint": "Nama yang valid dan menjelaskan isinya.",
+      "explanation": "jumlahMahasiswa valid dan mudah dipahami. x tidak jelas artinya, 1jumlah diawali angka, dan jumlah mahasiswa mengandung spasi."
+    },
+    {
+      "level": 2,
+      "set": 3,
+      "order": 3,
+      "question": "Apa yang terjadi pada nilai lama sebuah variabel ketika variabel itu diberi nilai baru?",
+      "options": [
+        "Nilai lama tetap tersimpan berdampingan",
+        "Nilai lama tertimpa dan digantikan nilai baru",
+        "Nilai baru ditolak oleh komputer",
+        "Program langsung berhenti"
+      ],
+      "correctIndex": 1,
+      "hint": "Sebuah kotak hanya menampung satu isi dalam satu waktu.",
+      "explanation": "Variabel hanya menyimpan satu nilai pada satu waktu, sehingga saat diisi ulang, nilai yang lama tertimpa."
+    },
+    {
+      "level": 2,
+      "set": 3,
+      "order": 4,
+      "question": "Pernyataan manakah yang benar tentang variabel?",
+      "options": [
+        "Variabel tidak memiliki nama",
+        "Variabel dapat dipakai berulang kali dalam program",
+        "Variabel tidak bisa menyimpan angka",
+        "Variabel hanya boleh dipakai satu kali"
+      ],
+      "correctIndex": 1,
+      "hint": "Manfaat variabel adalah kepraktisannya.",
+      "explanation": "Variabel punya nama, dapat menyimpan berbagai jenis data, dan bisa dipakai berulang kali selama program berjalan."
+    },
+    {
+      "level": 2,
+      "set": 3,
+      "order": 5,
+      "question": "Pada kode double ipk = 3.5; bagian 'ipk' disebut...",
+      "options": [
+        "Tipe data",
+        "Nilai variabel",
+        "Nama variabel",
+        "Operator"
+      ],
+      "correctIndex": 2,
+      "hint": "Bagian yang dipakai untuk memanggil kotak penyimpanan tersebut.",
+      "explanation": "double adalah tipe data, ipk adalah nama variabel, dan 3.5 adalah nilainya."
     },
     {
       "level": 3,
@@ -82,7 +237,8 @@
       ],
       "correctIndex": 2,
       "hint": "Pilih tipe data angka yang mendukung titik desimal.",
-      "explanation": "Tipe data double atau float digunakan untuk menyimpan angka pecahan/desimal seperti 3.85."
+      "explanation": "Tipe data double atau float digunakan untuk menyimpan angka pecahan/desimal seperti 3.85.",
+      "set": 1
     },
     {
       "level": 3,
@@ -96,7 +252,8 @@
       ],
       "correctIndex": 1,
       "hint": "Boolean merepresentasikan logika kebenaran.",
-      "explanation": "Tipe data boolean hanya memiliki dua kemungkinan nilai logika, yaitu true (benar) atau false (salah)."
+      "explanation": "Tipe data boolean hanya memiliki dua kemungkinan nilai logika, yaitu true (benar) atau false (salah).",
+      "set": 1
     },
     {
       "level": 3,
@@ -110,7 +267,8 @@
       ],
       "correctIndex": 1,
       "hint": "Teks String selalu diapit tanda kutip ganda.",
-      "explanation": "Nilai String harus diapit oleh tanda petik ganda, contoh: \"Informatika UKDC\"."
+      "explanation": "Nilai String harus diapit oleh tanda petik ganda, contoh: \"Informatika UKDC\".",
+      "set": 1
     },
     {
       "level": 3,
@@ -124,7 +282,8 @@
       ],
       "correctIndex": 0,
       "hint": "Jumlah SKS selalu berupa bilangan bulat.",
-      "explanation": "Tipe data int (Integer) paling tepat dan hemat memori untuk bilangan bulat seperti 22."
+      "explanation": "Tipe data int (Integer) paling tepat dan hemat memori untuk bilangan bulat seperti 22.",
+      "set": 1
     },
     {
       "level": 3,
@@ -138,7 +297,158 @@
       ],
       "correctIndex": 0,
       "hint": "Singkatan dari character.",
-      "explanation": "char menyimpan satu karakter tunggal yang diapit tanda petik tunggal, misalnya 'A'."
+      "explanation": "char menyimpan satu karakter tunggal yang diapit tanda petik tunggal, misalnya 'A'.",
+      "set": 1
+    },
+    {
+      "level": 3,
+      "set": 2,
+      "order": 1,
+      "question": "Tipe data manakah yang paling tepat untuk menyimpan status lulus (ya atau tidak)?",
+      "options": [
+        "String",
+        "double",
+        "int",
+        "boolean"
+      ],
+      "correctIndex": 3,
+      "hint": "Hanya ada dua kemungkinan nilai.",
+      "explanation": "boolean hanya bernilai true atau false sehingga cocok untuk status ya atau tidak."
+    },
+    {
+      "level": 3,
+      "set": 2,
+      "order": 2,
+      "question": "Manakah yang merupakan nilai bertipe int?",
+      "options": [
+        "42",
+        "\"42\"",
+        "true",
+        "3.14"
+      ],
+      "correctIndex": 0,
+      "hint": "Bilangan bulat tanpa titik desimal dan tanpa tanda petik.",
+      "explanation": "42 adalah bilangan bulat (int). 3.14 bertipe desimal, \"42\" adalah String karena memakai tanda petik, dan true bertipe boolean."
+    },
+    {
+      "level": 3,
+      "set": 2,
+      "order": 3,
+      "question": "Nilai 'A' (dengan tanda petik tunggal) bertipe...",
+      "options": [
+        "String",
+        "char",
+        "boolean",
+        "int"
+      ],
+      "correctIndex": 1,
+      "hint": "Satu huruf saja.",
+      "explanation": "Tanda petik tunggal dipakai untuk satu karakter, yaitu tipe char. String memakai tanda petik ganda."
+    },
+    {
+      "level": 3,
+      "set": 2,
+      "order": 4,
+      "question": "Tipe data manakah yang cocok untuk menyimpan harga barang seperti 15750.50?",
+      "options": [
+        "boolean",
+        "int",
+        "double",
+        "char"
+      ],
+      "correctIndex": 2,
+      "hint": "Ada bagian desimalnya.",
+      "explanation": "Harga dengan angka di belakang koma membutuhkan tipe desimal seperti double."
+    },
+    {
+      "level": 3,
+      "set": 2,
+      "order": 5,
+      "question": "Apa perbedaan utama antara int dan double?",
+      "options": [
+        "int menyimpan bilangan bulat, double menyimpan bilangan desimal",
+        "int untuk teks, double untuk logika",
+        "int selalu lebih besar daripada double",
+        "Keduanya sama persis"
+      ],
+      "correctIndex": 0,
+      "hint": "Pikirkan ada tidaknya angka di belakang koma.",
+      "explanation": "int untuk bilangan bulat seperti 10, sedangkan double untuk bilangan pecahan seperti 10.5."
+    },
+    {
+      "level": 3,
+      "set": 3,
+      "order": 1,
+      "question": "Manakah deklarasi variabel yang SALAH?",
+      "options": [
+        "int jumlah = 5;",
+        "double tinggi = 170.5;",
+        "boolean aktif = \"true\";",
+        "String kota = \"Surabaya\";"
+      ],
+      "correctIndex": 2,
+      "hint": "Cari nilai yang tidak sesuai dengan tipe datanya.",
+      "explanation": "boolean hanya boleh diisi true atau false tanpa tanda petik. \"true\" dengan tanda petik adalah String."
+    },
+    {
+      "level": 3,
+      "set": 3,
+      "order": 2,
+      "question": "Variabel untuk menyimpan nama lengkap mahasiswa sebaiknya bertipe...",
+      "options": [
+        "int",
+        "double",
+        "boolean",
+        "String"
+      ],
+      "correctIndex": 3,
+      "hint": "Nama berisi rangkaian huruf.",
+      "explanation": "Teks atau rangkaian karakter disimpan dengan tipe data String."
+    },
+    {
+      "level": 3,
+      "set": 3,
+      "order": 3,
+      "question": "Pada tipe data int, hasil dari 7 / 2 adalah...",
+      "options": [
+        "3.5",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 3,
+      "hint": "int tidak menyimpan angka di belakang koma.",
+      "explanation": "Pembagian dua bilangan int menghasilkan bilangan bulat, sehingga 7 / 2 = 3 (bagian desimalnya dibuang)."
+    },
+    {
+      "level": 3,
+      "set": 3,
+      "order": 4,
+      "question": "Nilai true dan false termasuk tipe data...",
+      "options": [
+        "String",
+        "char",
+        "int",
+        "boolean"
+      ],
+      "correctIndex": 3,
+      "hint": "Nama tipe ini berasal dari logika Boolean.",
+      "explanation": "Tipe boolean hanya memiliki dua nilai, yaitu true dan false."
+    },
+    {
+      "level": 3,
+      "set": 3,
+      "order": 5,
+      "question": "Manakah pasangan tipe data dan contoh nilai yang BENAR?",
+      "options": [
+        "char - \"UKDC\"",
+        "boolean - 10",
+        "int - \"UKDC\"",
+        "String - \"UKDC\""
+      ],
+      "correctIndex": 3,
+      "hint": "Cocokkan jenis nilai dengan tipe datanya.",
+      "explanation": "\"UKDC\" adalah teks sehingga bertipe String. int untuk bilangan bulat, boolean untuk true atau false, dan char hanya untuk satu karakter."
     },
     {
       "level": 4,
@@ -152,7 +462,8 @@
       ],
       "correctIndex": 1,
       "hint": "Perkalian (*) dikerjakan lebih dulu sebelum penjumlahan (+).",
-      "explanation": "Sesuai prioritas operator, 4 * 2 = 8 dikerjakan lebih dulu, lalu 10 + 8 = 18."
+      "explanation": "Sesuai prioritas operator, 4 * 2 = 8 dikerjakan lebih dulu, lalu 10 + 8 = 18.",
+      "set": 1
     },
     {
       "level": 4,
@@ -166,7 +477,8 @@
       ],
       "correctIndex": 1,
       "hint": "Modulus menghasilkan sisa pembagian.",
-      "explanation": "17 dibagi 5 adalah 3 dengan sisa 2, maka 17 % 5 = 2."
+      "explanation": "17 dibagi 5 adalah 3 dengan sisa 2, maka 17 % 5 = 2.",
+      "set": 1
     },
     {
       "level": 4,
@@ -180,7 +492,8 @@
       ],
       "correctIndex": 1,
       "hint": "Tanda sama dengan tunggal (=) adalah assignment, bukan perbandingan.",
-      "explanation": "Operator == digunakan untuk memeriksa kesamaan dua nilai."
+      "explanation": "Operator == digunakan untuk memeriksa kesamaan dua nilai.",
+      "set": 1
     },
     {
       "level": 4,
@@ -194,7 +507,8 @@
       ],
       "correctIndex": 1,
       "hint": "Operator AND (&&) bernilai true hanya jika kedua sisi true.",
-      "explanation": "Karena salah satu bernilai false, maka true && false menghasilkan false."
+      "explanation": "Karena salah satu bernilai false, maka true && false menghasilkan false.",
+      "set": 1
     },
     {
       "level": 4,
@@ -208,7 +522,158 @@
       ],
       "correctIndex": 1,
       "hint": "Gunakan dua garis vertikal.",
-      "explanation": "Operator OR dilambangkan dengan || dan bernilai true jika minimal salah satu kondisi benar."
+      "explanation": "Operator OR dilambangkan dengan || dan bernilai true jika minimal salah satu kondisi benar.",
+      "set": 1
+    },
+    {
+      "level": 4,
+      "set": 2,
+      "order": 1,
+      "question": "Berapakah hasil dari 20 - 3 * 4 ?",
+      "options": [
+        "20",
+        "68",
+        "8",
+        "17"
+      ],
+      "correctIndex": 2,
+      "hint": "Perkalian dikerjakan lebih dulu daripada pengurangan.",
+      "explanation": "3 * 4 = 12 dikerjakan lebih dulu, lalu 20 - 12 = 8."
+    },
+    {
+      "level": 4,
+      "set": 2,
+      "order": 2,
+      "question": "Operator manakah yang dipakai untuk memeriksa apakah dua nilai TIDAK sama?",
+      "options": [
+        "!=",
+        "&&",
+        ">=",
+        "=="
+      ],
+      "correctIndex": 0,
+      "hint": "Tanda seru berarti 'bukan'.",
+      "explanation": "Operator != bernilai true jika dua nilai berbeda."
+    },
+    {
+      "level": 4,
+      "set": 2,
+      "order": 3,
+      "question": "Hasil dari ekspresi (5 > 3) || (2 > 4) adalah...",
+      "options": [
+        "0",
+        "false",
+        "true",
+        "error"
+      ],
+      "correctIndex": 2,
+      "hint": "OR bernilai true jika salah satu sisi bernilai true.",
+      "explanation": "5 > 3 bernilai true dan 2 > 4 bernilai false. Pada OR, true || false menghasilkan true."
+    },
+    {
+      "level": 4,
+      "set": 2,
+      "order": 4,
+      "question": "Berapakah hasil dari 10 % 3 ?",
+      "options": [
+        "1",
+        "3.33",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0,
+      "hint": "Modulus adalah sisa pembagian.",
+      "explanation": "10 dibagi 3 sama dengan 3 dengan sisa 1, sehingga 10 % 3 = 1."
+    },
+    {
+      "level": 4,
+      "set": 2,
+      "order": 5,
+      "question": "Operator ! (NOT) pada ekspresi !true menghasilkan...",
+      "options": [
+        "true",
+        "error",
+        "1",
+        "false"
+      ],
+      "correctIndex": 3,
+      "hint": "NOT membalik nilai kebenaran.",
+      "explanation": "Operator NOT membalik nilai: !true menjadi false dan !false menjadi true."
+    },
+    {
+      "level": 4,
+      "set": 3,
+      "order": 1,
+      "question": "Jika int a = 7; lalu dijalankan a = a + 3; maka nilai a menjadi...",
+      "options": [
+        "3",
+        "7",
+        "73",
+        "10"
+      ],
+      "correctIndex": 3,
+      "hint": "Nilai lama ditambah 3 lalu disimpan kembali.",
+      "explanation": "a + 3 = 7 + 3 = 10, kemudian hasilnya disimpan ke a."
+    },
+    {
+      "level": 4,
+      "set": 3,
+      "order": 2,
+      "question": "Operator manakah yang menghasilkan sisa pembagian?",
+      "options": [
+        "%",
+        "/",
+        "+",
+        "*"
+      ],
+      "correctIndex": 0,
+      "hint": "Dikenal juga dengan nama modulus.",
+      "explanation": "Operator % (modulus) menghasilkan sisa pembagian, misalnya 9 % 4 = 1."
+    },
+    {
+      "level": 4,
+      "set": 3,
+      "order": 3,
+      "question": "Berapakah hasil dari (3 + 2) * 4 ?",
+      "options": [
+        "20",
+        "24",
+        "14",
+        "11"
+      ],
+      "correctIndex": 0,
+      "hint": "Tanda kurung dikerjakan lebih dulu.",
+      "explanation": "Isi kurung dihitung dahulu: 3 + 2 = 5, kemudian 5 * 4 = 20."
+    },
+    {
+      "level": 4,
+      "set": 3,
+      "order": 4,
+      "question": "Hasil dari ekspresi logika (true && true) adalah...",
+      "options": [
+        "0",
+        "error",
+        "true",
+        "false"
+      ],
+      "correctIndex": 2,
+      "hint": "AND hanya true jika kedua sisi true.",
+      "explanation": "Operator && bernilai true bila kedua kondisi true, sehingga true && true = true."
+    },
+    {
+      "level": 4,
+      "set": 3,
+      "order": 5,
+      "question": "Ekspresi 8 >= 8 bernilai...",
+      "options": [
+        "true",
+        "false",
+        "error",
+        "8"
+      ],
+      "correctIndex": 0,
+      "hint": "Tanda >= berarti lebih besar atau sama dengan.",
+      "explanation": "8 sama dengan 8, sehingga syarat 'lebih besar atau sama dengan' terpenuhi dan hasilnya true."
     },
     {
       "level": 5,
@@ -222,7 +687,8 @@
       ],
       "correctIndex": 1,
       "hint": "If berarti 'Jika syarat terpenuhi'.",
-      "explanation": "Blok kode di dalam if hanya dijalankan apabila kondisi di dalam kurung bernilai true."
+      "explanation": "Blok kode di dalam if hanya dijalankan apabila kondisi di dalam kurung bernilai true.",
+      "set": 1
     },
     {
       "level": 5,
@@ -236,7 +702,8 @@
       ],
       "correctIndex": 1,
       "hint": "Else berarti 'Selain itu'.",
-      "explanation": "Blok else dijalankan secara otomatis ketika kondisi if tidak terpenuhi (false)."
+      "explanation": "Blok else dijalankan secara otomatis ketika kondisi if tidak terpenuhi (false).",
+      "set": 1
     },
     {
       "level": 5,
@@ -250,7 +717,8 @@
       ],
       "correctIndex": 1,
       "hint": "Apakah 70 lebih besar atau sama dengan 75?",
-      "explanation": "70 >= 75 bernilai false, sehingga program menjalankan blok else."
+      "explanation": "70 >= 75 bernilai false, sehingga program menjalankan blok else.",
+      "set": 1
     },
     {
       "level": 5,
@@ -264,7 +732,8 @@
       ],
       "correctIndex": 0,
       "hint": "Gabungan kata else dan if.",
-      "explanation": "else if digunakan untuk memeriksa kondisi alternatif berikutnya secara berurutan."
+      "explanation": "else if digunakan untuk memeriksa kondisi alternatif berikutnya secara berurutan.",
+      "set": 1
     },
     {
       "level": 5,
@@ -278,7 +747,158 @@
       ],
       "correctIndex": 1,
       "hint": "Hanya bernilai benar atau salah.",
-      "explanation": "Setiap ekspresi syarat pada if selalu dievaluasi menjadi nilai boolean (true atau false)."
+      "explanation": "Setiap ekspresi syarat pada if selalu dievaluasi menjadi nilai boolean (true atau false).",
+      "set": 1
+    },
+    {
+      "level": 5,
+      "set": 2,
+      "order": 1,
+      "question": "Perhatikan kode berikut:\nint umur = 17;\nif (umur >= 18) { cetak(\"Dewasa\"); } else { cetak(\"Remaja\"); }\nApa yang akan dicetak?",
+      "options": [
+        "Dewasa dan Remaja",
+        "Remaja",
+        "Tidak ada",
+        "Dewasa"
+      ],
+      "correctIndex": 1,
+      "hint": "Periksa dulu apakah 17 >= 18.",
+      "explanation": "Kondisi 17 >= 18 bernilai false, sehingga blok if dilewati dan blok else dijalankan: Remaja."
+    },
+    {
+      "level": 5,
+      "set": 2,
+      "order": 2,
+      "question": "Struktur manakah yang cocok untuk memilih satu dari tiga kategori nilai (A, B, atau C)?",
+      "options": [
+        "if - else if - else",
+        "while loop",
+        "for loop",
+        "if saja tanpa else"
+      ],
+      "correctIndex": 0,
+      "hint": "Butuh lebih dari dua pilihan.",
+      "explanation": "Untuk tiga kategori atau lebih dipakai rangkaian if - else if - else."
+    },
+    {
+      "level": 5,
+      "set": 2,
+      "order": 3,
+      "question": "Apakah blok else wajib ada pada setiap pernyataan if?",
+      "options": [
+        "Tidak, tetapi else if wajib",
+        "Ya, kecuali pada level 1",
+        "Ya, program akan error tanpa else",
+        "Tidak, else bersifat opsional"
+      ],
+      "correctIndex": 3,
+      "hint": "Boleh ada if tanpa else.",
+      "explanation": "Pernyataan if boleh berdiri sendiri. Blok else hanya dipakai bila butuh jalur cadangan."
+    },
+    {
+      "level": 5,
+      "set": 2,
+      "order": 4,
+      "question": "Jika kondisi if bernilai false dan tidak ada blok else, maka...",
+      "options": [
+        "Program mengulang if dari awal",
+        "Blok if tetap dijalankan",
+        "Program berhenti dengan error",
+        "Blok if dilewati dan program lanjut ke baris berikutnya"
+      ],
+      "correctIndex": 3,
+      "hint": "Tidak ada jalur lain yang harus dijalankan.",
+      "explanation": "Kondisi false membuat blok if dilewati. Karena tidak ada else, program langsung melanjutkan baris sesudahnya."
+    },
+    {
+      "level": 5,
+      "set": 2,
+      "order": 5,
+      "question": "Kondisi manakah yang valid untuk memeriksa apakah nilai sama dengan 80?",
+      "options": [
+        "if (nilai = 80)",
+        "if (nilai == 80)",
+        "if nilai == 80",
+        "if (nilai => 80)"
+      ],
+      "correctIndex": 1,
+      "hint": "Perbandingan memakai dua tanda sama dengan dan memakai kurung.",
+      "explanation": "Perbandingan memakai ==. Tanda = adalah pemberian nilai, => bukan operator yang valid, dan kondisi harus berada di dalam tanda kurung."
+    },
+    {
+      "level": 5,
+      "set": 3,
+      "order": 1,
+      "question": "Perhatikan kode:\nint skor = 85;\nif (skor >= 90) A else if (skor >= 80) B else C\nNilai apa yang dihasilkan?",
+      "options": [
+        "A dan B",
+        "A",
+        "B",
+        "C"
+      ],
+      "correctIndex": 2,
+      "hint": "Kondisi diperiksa dari atas ke bawah.",
+      "explanation": "85 >= 90 bernilai false, kemudian 85 >= 80 bernilai true sehingga hasilnya B."
+    },
+    {
+      "level": 5,
+      "set": 3,
+      "order": 2,
+      "question": "Operator yang sering dipakai untuk menggabungkan dua syarat sekaligus di dalam if adalah...",
+      "options": [
+        "= dan ==",
+        "&& (AND) dan || (OR)",
+        "* dan /",
+        "+ dan -"
+      ],
+      "correctIndex": 1,
+      "hint": "Operator logika.",
+      "explanation": "&& mensyaratkan kedua kondisi benar, sedangkan || cukup salah satu benar."
+    },
+    {
+      "level": 5,
+      "set": 3,
+      "order": 3,
+      "question": "Pada rangkaian if - else if - else, bagaimana kondisi diperiksa?",
+      "options": [
+        "Secara acak",
+        "Dari bawah ke atas",
+        "Dari atas ke bawah, berhenti pada kondisi pertama yang benar",
+        "Semua kondisi selalu dijalankan"
+      ],
+      "correctIndex": 2,
+      "hint": "Urutan penulisan berpengaruh.",
+      "explanation": "Kondisi diperiksa berurutan dari atas. Begitu ada yang bernilai true, bloknya dijalankan dan sisanya dilewati."
+    },
+    {
+      "level": 5,
+      "set": 3,
+      "order": 4,
+      "question": "Manakah yang BUKAN fungsi dari percabangan?",
+      "options": [
+        "Mengambil keputusan berdasarkan kondisi",
+        "Menjalankan kode berbeda sesuai syarat",
+        "Mengulang kode berkali-kali",
+        "Memilih jalur eksekusi program"
+      ],
+      "correctIndex": 2,
+      "hint": "Mengulang adalah tugas struktur lain.",
+      "explanation": "Mengulang kode adalah tugas perulangan (for dan while), bukan percabangan."
+    },
+    {
+      "level": 5,
+      "set": 3,
+      "order": 5,
+      "question": "Jika kondisi if (5 > 3 && 2 > 4), maka blok if tersebut...",
+      "options": [
+        "Tidak dijalankan karena kondisi bernilai false",
+        "Dijalankan dua kali",
+        "Dijalankan karena 5 > 3 benar",
+        "Menyebabkan error"
+      ],
+      "correctIndex": 0,
+      "hint": "AND membutuhkan dua sisi yang benar.",
+      "explanation": "5 > 3 true, tetapi 2 > 4 false. true && false menghasilkan false sehingga blok if dilewati."
     },
     {
       "level": 6,
@@ -292,7 +912,8 @@
       ],
       "correctIndex": 1,
       "hint": "Hitung dari angka 1 sampai 5.",
-      "explanation": "Rentang 1..5 mencakup angka 1, 2, 3, 4, dan 5 sehingga berjalan sebanyak 5 kali."
+      "explanation": "Rentang 1..5 mencakup angka 1, 2, 3, 4, dan 5 sehingga berjalan sebanyak 5 kali.",
+      "set": 1
     },
     {
       "level": 6,
@@ -306,7 +927,8 @@
       ],
       "correctIndex": 1,
       "hint": "While berarti 'Selama kondisi benar'.",
-      "explanation": "Perulangan while terus mengulang blok kode selama syarat kondisi tetap bernilai true."
+      "explanation": "Perulangan while terus mengulang blok kode selama syarat kondisi tetap bernilai true.",
+      "set": 1
     },
     {
       "level": 6,
@@ -320,7 +942,8 @@
       ],
       "correctIndex": 1,
       "hint": "Infinite berarti tak terbatas.",
-      "explanation": "Jika syarat kondisi selalu true tanpa perubahan, program akan terjebak dalam infinite loop."
+      "explanation": "Jika syarat kondisi selalu true tanpa perubahan, program akan terjebak dalam infinite loop.",
+      "set": 1
     },
     {
       "level": 6,
@@ -334,7 +957,8 @@
       ],
       "correctIndex": 0,
       "hint": "Biasa memakai pencacah (counter) awal dan akhir.",
-      "explanation": "for loop ideal digunakan ketika jumlah iterasi/perulangan sudah ditentukan."
+      "explanation": "for loop ideal digunakan ketika jumlah iterasi/perulangan sudah ditentukan.",
+      "set": 1
     },
     {
       "level": 6,
@@ -348,7 +972,158 @@
       ],
       "correctIndex": 1,
       "hint": "Dalam bahasa Inggris berarti 'memutus/berhenti'.",
-      "explanation": "Kata kunci break langsung menghentikan eksekusi perulangan dan keluar dari loop."
+      "explanation": "Kata kunci break langsung menghentikan eksekusi perulangan dan keluar dari loop.",
+      "set": 1
+    },
+    {
+      "level": 6,
+      "set": 2,
+      "order": 1,
+      "question": "Perhatikan kode:\nint total = 0;\nfor (i in 1..4) { total = total + i; }\nBerapakah nilai total setelah perulangan selesai?",
+      "options": [
+        "24",
+        "6",
+        "10",
+        "4"
+      ],
+      "correctIndex": 2,
+      "hint": "Jumlahkan 1 + 2 + 3 + 4.",
+      "explanation": "Setiap putaran menambahkan i ke total: 1 + 2 + 3 + 4 = 10."
+    },
+    {
+      "level": 6,
+      "set": 2,
+      "order": 2,
+      "question": "Variabel i pada for (i in 1..5) biasanya disebut...",
+      "options": [
+        "Variabel penghitung (counter)",
+        "Tipe data",
+        "Nama fungsi",
+        "Variabel tetap (konstanta)"
+      ],
+      "correctIndex": 0,
+      "hint": "Ia menghitung putaran ke berapa.",
+      "explanation": "Variabel i menyimpan nomor putaran dan berubah setiap iterasi, sehingga disebut counter."
+    },
+    {
+      "level": 6,
+      "set": 2,
+      "order": 3,
+      "question": "Perintah untuk melewati sisa kode pada putaran saat ini dan lanjut ke putaran berikutnya adalah...",
+      "options": [
+        "exit",
+        "break",
+        "stop",
+        "continue"
+      ],
+      "correctIndex": 3,
+      "hint": "Bukan menghentikan seluruh perulangan.",
+      "explanation": "continue melompati sisa blok pada iterasi saat ini lalu lanjut ke iterasi berikutnya, sedangkan break menghentikan seluruh perulangan."
+    },
+    {
+      "level": 6,
+      "set": 2,
+      "order": 4,
+      "question": "Perulangan manakah yang memeriksa kondisi terlebih dahulu sebelum menjalankan blok kode?",
+      "options": [
+        "Semua variabel",
+        "while",
+        "switch",
+        "if"
+      ],
+      "correctIndex": 1,
+      "hint": "Ia berjalan selama kondisinya benar.",
+      "explanation": "Pada while, kondisi diperiksa di awal setiap putaran. Jika sejak awal false, blok tidak dijalankan sama sekali."
+    },
+    {
+      "level": 6,
+      "set": 2,
+      "order": 5,
+      "question": "Mengapa perulangan berguna dalam pemrograman?",
+      "options": [
+        "Menghindari penulisan kode yang sama berulang kali",
+        "Mengganti nama variabel otomatis",
+        "Menghapus kode yang tidak dipakai",
+        "Membuat program tidak bisa berhenti"
+      ],
+      "correctIndex": 0,
+      "hint": "Bayangkan mencetak angka 1 sampai 100.",
+      "explanation": "Dengan perulangan, instruksi yang sama cukup ditulis sekali lalu dijalankan berulang kali sehingga kode lebih singkat dan rapi."
+    },
+    {
+      "level": 6,
+      "set": 3,
+      "order": 1,
+      "question": "Apa output dari kode berikut?\nfor (i in 1..3) { cetak(i) }",
+      "options": [
+        "111",
+        "321",
+        "3",
+        "123"
+      ],
+      "correctIndex": 3,
+      "hint": "Nilai i dimulai dari 1 dan naik satu per satu.",
+      "explanation": "Putaran pertama mencetak 1, kedua 2, ketiga 3, sehingga outputnya 123."
+    },
+    {
+      "level": 6,
+      "set": 3,
+      "order": 2,
+      "question": "Jika x awalnya 0 dan kodenya while (x < 3) { cetak(x); x = x + 1 }, berapa kali blok dijalankan?",
+      "options": [
+        "2 kali",
+        "4 kali",
+        "Tidak terbatas",
+        "3 kali"
+      ],
+      "correctIndex": 3,
+      "hint": "Hitung nilai x yang masih memenuhi x < 3.",
+      "explanation": "Blok dijalankan saat x = 0, 1, dan 2. Ketika x = 3 kondisi menjadi false sehingga berhenti: 3 kali."
+    },
+    {
+      "level": 6,
+      "set": 3,
+      "order": 3,
+      "question": "Apa yang harus ada di dalam while agar tidak terjadi infinite loop?",
+      "options": [
+        "Tanda kurung ekstra",
+        "Perubahan nilai yang akhirnya membuat kondisi menjadi false",
+        "Semua variabel bertipe boolean",
+        "Perintah yang mengulang kode lebih cepat"
+      ],
+      "correctIndex": 1,
+      "hint": "Kondisi harus bisa berubah.",
+      "explanation": "Agar berhenti, sesuatu di dalam blok harus mengubah variabel kondisi sampai kondisi bernilai false."
+    },
+    {
+      "level": 6,
+      "set": 3,
+      "order": 4,
+      "question": "Pada for (i in 1..10), nilai i terakhir yang diproses adalah...",
+      "options": [
+        "11",
+        "10",
+        "9",
+        "1"
+      ],
+      "correctIndex": 1,
+      "hint": "Rentang 1..10 mencakup kedua ujungnya.",
+      "explanation": "Rentang 1..10 mencakup angka 1 sampai 10 (inklusif), jadi nilai terakhir adalah 10."
+    },
+    {
+      "level": 6,
+      "set": 3,
+      "order": 5,
+      "question": "Jika kondisi while sejak awal bernilai false, maka blok kode di dalamnya...",
+      "options": [
+        "Dijalankan terus-menerus",
+        "Dijalankan satu kali",
+        "Tidak dijalankan sama sekali",
+        "Menyebabkan error"
+      ],
+      "correctIndex": 2,
+      "hint": "Kondisi diperiksa sebelum blok dijalankan.",
+      "explanation": "while memeriksa kondisi lebih dulu. Jika false sejak awal, blok dilewati dan jumlah putaran adalah nol."
     }
   ]
 }

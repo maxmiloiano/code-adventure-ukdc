@@ -1,5 +1,6 @@
 package com.example.gameedukasi
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -127,6 +128,26 @@ class RiwayatMisiActivity : AppCompatActivity() {
         items.forEach { listRiwayat.addView(row(it)) }
     }
 
+    private fun actionChip(label: String, colorHex: String, onClick: () -> Unit): TextView =
+        TextView(this).apply {
+            text = label
+            setTextColor(Color.WHITE)
+            textSize = 11.5f
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(dp(12), dp(5), dp(12), dp(5))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(14).toFloat()
+                setColor(Color.parseColor(colorHex))
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { marginEnd = dp(8) }
+            setOnClickListener {
+                SoundManager.playSfx(this@RiwayatMisiActivity, SoundManager.SfxType.CLICK)
+                onClick()
+            }
+        }
+
     private fun row(item: Item): LinearLayout {
         val (statusColor, iconText) = when (item.status) {
             Status.DONE -> "#16A34A" to "✔"
@@ -176,6 +197,27 @@ class RiwayatMisiActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor(subColor))
                     textSize = 11.5f
                 })
+                // Level 2-6 yang sudah selesai: akses ulang Materi & Pembahasan soal
+                if (item.status == Status.DONE && item.level >= 2) {
+                    addView(LinearLayout(context).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = dp(6) }
+                        addView(actionChip("📖 Buka Materi", "#0284C7") {
+                            startActivity(
+                                Intent(this@RiwayatMisiActivity, MateriActivity::class.java)
+                                    .putExtra("INITIAL_TOPIC_INDEX", item.level - 2)
+                            )
+                        })
+                        addView(actionChip("📝 Lihat Pembahasan", "#16A34A") {
+                            startActivity(
+                                Intent(this@RiwayatMisiActivity, ReviewJawabanActivity::class.java)
+                                    .putExtra("LEVEL", item.level)
+                            )
+                        })
+                    })
+                }
             })
 
             addView(TextView(context).apply {

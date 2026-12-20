@@ -421,11 +421,12 @@ class MapActivity : AppCompatActivity() {
 
                 // 1. Logika Arah Rotasi & Set Animasi Berjalan Frame-by-Frame
                 if (abs(moveX) > abs(moveY)) {
-                    setPlayerAnimation(R.drawable.player_walk_side)
+                    setPlayerAnimation(SIDE_WALK_ANIM)
+                    // Semua frame jalan menghadap KANAN: ke kanan = normal, ke kiri = dicerminkan
                     if (moveX > 0.1f) {
-                        imgPlayer.rotationY = 180f
-                    } else if (moveX < -0.1f) {
                         imgPlayer.rotationY = 0f
+                    } else if (moveX < -0.1f) {
+                        imgPlayer.rotationY = 180f
                     }
                 } else {
                     imgPlayer.rotationY = 0f
@@ -717,11 +718,30 @@ class MapActivity : AppCompatActivity() {
         return Pair(safeX, safeY)
     }
 
+    // Animasi jalan ke samping: tiga gambar walk_right_0/1/2 SEMUANYA menghadap KANAN.
+    // Ke kanan dipakai apa adanya, ke kiri dicerminkan lewat rotationY = 180 di gameLoop.
+    private val SIDE_WALK_ANIM = -1001
+
+    private fun buildSideWalkAnimation(): AnimationDrawable {
+        val anim = AnimationDrawable()
+        anim.isOneShot = false
+        for (resId in intArrayOf(R.drawable.walk_right_0, R.drawable.walk_right_1, R.drawable.walk_right_2)) {
+            androidx.core.content.ContextCompat.getDrawable(this, resId)?.let { anim.addFrame(it, 150) }
+        }
+        return anim
+    }
+
     private fun setPlayerAnimation(animResId: Int) {
         if (currentAnimResId != animResId) {
             currentAnimResId = animResId
-            imgPlayer.setImageResource(animResId)
-            activeAnimation = imgPlayer.drawable as? AnimationDrawable
+            if (animResId == SIDE_WALK_ANIM) {
+                val anim = buildSideWalkAnimation()
+                imgPlayer.setImageDrawable(anim)
+                activeAnimation = anim
+            } else {
+                imgPlayer.setImageResource(animResId)
+                activeAnimation = imgPlayer.drawable as? AnimationDrawable
+            }
             activeAnimation?.start()
         } else {
             if (activeAnimation?.isRunning != true) {
@@ -735,7 +755,7 @@ class MapActivity : AppCompatActivity() {
         when (currentAnimResId) {
             R.drawable.player_walk_front -> imgPlayer.setImageResource(R.drawable.player_front)
             R.drawable.player_walk_back -> imgPlayer.setImageResource(R.drawable.player_back)
-            R.drawable.player_walk_side -> imgPlayer.setImageResource(R.drawable.player_side)
+            SIDE_WALK_ANIM -> imgPlayer.setImageResource(R.drawable.walk_right_0)
             else -> imgPlayer.setImageResource(R.drawable.player_back)
         }
         currentAnimResId = 0
@@ -960,6 +980,11 @@ class MapActivity : AppCompatActivity() {
 
     private fun showGameOverDialog() {
         gameOverShown = true
+        // Game Over di level 2-6: percobaan berikutnya memakai set soal Tantangan yang berbeda
+        if (currentLevel >= 2) {
+            val gp = getSharedPreferences("GamePrefs", MODE_PRIVATE)
+            gp.edit().putInt("LEVEL_${currentLevel}_ATTEMPT", gp.getInt("LEVEL_${currentLevel}_ATTEMPT", 0) + 1).apply()
+        }
         LifeManager.running = false
         typewriterHandler.removeCallbacks(typewriterRunnable)
         isTyping = false
@@ -1535,6 +1560,8 @@ class MapActivity : AppCompatActivity() {
                 putInt("TOTAL_POINTS", currentPoints + additionalPoints)
             }
             putInt("UNLOCKED_LEVEL", nextLevelUnlocked)
+            // Waktu terakhir level ini diselesaikan (tampil di Riwayat Misi, ikut tersimpan ke database)
+            putLong("LEVEL_${levelCompleted}_DONE_AT", System.currentTimeMillis())
             apply()
         }
 
