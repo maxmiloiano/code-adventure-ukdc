@@ -132,7 +132,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun showResetConfirmationDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_reset_progress, null)
         val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
+            .setView(scrollable(dialogView))
             .setCancelable(true)
             .create()
 
@@ -164,12 +164,13 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.fitToScreen(this)
     }
 
     private fun showAboutDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_about_game, null)
         val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
+            .setView(scrollable(dialogView))
             .setCancelable(true)
             .create()
 
@@ -181,6 +182,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.fitToScreen(this)
     }
 
     override fun onResume() {

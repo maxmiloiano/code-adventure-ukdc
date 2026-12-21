@@ -13,4 +13,11 @@
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
     </style>
+
+    <!-- Tema terang permanen: teks hint selalu terlihat walau HP teman dalam Dark Mode -->
+    <style name="Theme.CodeAdventure" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorHint">#475569</item>
+    </style>
 </resources>

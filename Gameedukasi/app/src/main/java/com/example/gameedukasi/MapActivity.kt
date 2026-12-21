@@ -1001,7 +1001,7 @@ class MapActivity : AppCompatActivity() {
         view.findViewById<TextView>(R.id.tvGameOverScore).text = "$points Poin"
 
         val dialog = AlertDialog.Builder(this)
-            .setView(view)
+            .setView(scrollable(view))
             .setCancelable(false)
             .create()
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
@@ -1024,6 +1024,7 @@ class MapActivity : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.fitToScreen(this)
     }
 
     private fun setupLevelStart(level: Int) {
@@ -1578,7 +1579,7 @@ class MapActivity : AppCompatActivity() {
         dialogView.findViewById<TextView>(R.id.tvDialogRewardItem).text = "📕 $itemReward"
 
         val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
+            .setView(scrollable(dialogView))
             .setCancelable(false)
             .create()
 
@@ -1605,6 +1606,7 @@ class MapActivity : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.fitToScreen(this)
     }
 
     private fun renderFloor4RoomSigns() {

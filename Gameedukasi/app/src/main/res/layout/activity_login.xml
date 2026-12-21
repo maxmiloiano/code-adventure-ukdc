@@ -53,6 +53,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:hint="Email"
+                    android:textColorHint="#475569"
                     app:boxBackgroundColor="#FFFFFF"
                     app:errorTextColor="#FCA5A5"
                     app:hintTextColor="#0D47A1">
@@ -64,6 +65,7 @@
                         android:inputType="textEmailAddress"
                         android:maxLines="1"
                         android:textColor="#0F172A"
+                        android:textColorHint="#475569"
                         android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -74,6 +76,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:hint="Password"
+                    android:textColorHint="#475569"
                     app:boxBackgroundColor="#FFFFFF"
                     app:endIconMode="password_toggle"
                     app:errorTextColor="#FCA5A5"
@@ -86,6 +89,7 @@
                         android:inputType="textPassword"
                         android:maxLines="1"
                         android:textColor="#0F172A"
+                        android:textColorHint="#475569"
                         android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -97,6 +101,7 @@
                     android:backgroundTint="#FFC107"
                     android:text="Login"
                     android:textColor="#0F172A"
+                        android:textColorHint="#475569"
                     android:textStyle="bold" />
 
                 <TextView

@@ -184,7 +184,7 @@ class MainMenuActivity : AppCompatActivity() {
     private fun showExitDialog() {
         val dialogView = layoutInflater.inflate(R.layout.dialog_exit_game, null)
         val dialog = AlertDialog.Builder(this)
-            .setView(dialogView)
+            .setView(scrollable(dialogView))
             .setCancelable(true)
             .create()
 
@@ -204,5 +204,6 @@ class MainMenuActivity : AppCompatActivity() {
         }
 
         dialog.show()
+        dialog.fitToScreen(this)
     }
 }

@@ -21,3 +21,37 @@ fun Activity.hideSystemUIFullscreen() {
         }
     } catch (e: Exception) { e.printStackTrace() }
 }
+
+/** Bungkus view dialog dengan ScrollView agar isinya bisa di-scroll di layar pendek (HP kecil). */
+fun Activity.scrollable(content: View): View {
+    (content.parent as? android.view.ViewGroup)?.removeView(content)
+    return android.widget.ScrollView(this).apply {
+        isFillViewport = false
+        isVerticalScrollBarEnabled = false
+        overScrollMode = View.OVER_SCROLL_NEVER
+        addView(content, android.view.ViewGroup.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.WRAP_CONTENT))
+    }
+}
+
+/**
+ * Atur ukuran jendela dialog: lebar maksimum [maxWidthDp] (rapi di tablet),
+ * tinggi maksimum 96% layar (tombol tidak terpotong, sisanya bisa di-scroll).
+ * Panggil SETELAH dialog.show().
+ */
+fun android.app.Dialog.fitToScreen(activity: Activity, maxWidthDp: Int = 440) {
+    val w = window ?: return
+    val dm = activity.resources.displayMetrics
+    val maxW = (maxWidthDp * dm.density).toInt()
+    val width = minOf(maxW, (dm.widthPixels * 0.94f).toInt())
+    val height = (dm.heightPixels * 0.96f).toInt()
+    w.setLayout(width, android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+    val lp = w.attributes
+    // batasi tinggi: jika konten lebih tinggi dari layar, ScrollView menyesuaikan
+    w.decorView.post {
+        if (w.decorView.height > height) w.setLayout(width, height)
+    }
+    lp.width = width
+    w.attributes = lp
+}
