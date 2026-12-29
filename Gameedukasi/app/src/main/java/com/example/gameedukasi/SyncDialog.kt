@@ -49,7 +49,7 @@ object SyncDialog {
 
             dialog = AlertDialog.Builder(activity).setView(view).setCancelable(false).create()
             dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-            dialog.show()
+            dialog.showImmersive(activity)
 
             // Bar terisi pelan sampai 85% selama data dikirim
             ValueAnimator.ofInt(0, 85).apply {

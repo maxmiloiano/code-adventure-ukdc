@@ -81,74 +81,89 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnTopic0"
+            <ScrollView
+                android:id="@+id/scrollTopics"
                 android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginBottom="4dp"
-                android:backgroundTint="#FFC107"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="10dp"
-                android:text="1. Variabel"
-                android:textAllCaps="false"
-                android:textColor="#000000"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fadeScrollbars="false">
 
-            <Button
-                android:id="@+id/btnTopic1"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginBottom="4dp"
-                android:backgroundTint="#1E3A5F"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="10dp"
-                android:text="2. Tipe Data"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-            <Button
-                android:id="@+id/btnTopic2"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginBottom="4dp"
-                android:backgroundTint="#1E3A5F"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="10dp"
-                android:text="3. Operator"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/btnTopic0"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginBottom="4dp"
+                        android:backgroundTint="#FFC107"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="10dp"
+                        android:text="1. Variabel"
+                        android:textAllCaps="false"
+                        android:textColor="#000000"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnTopic3"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:layout_marginBottom="4dp"
-                android:backgroundTint="#1E3A5F"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="10dp"
-                android:text="4. Percabangan"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/btnTopic1"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginBottom="4dp"
+                        android:backgroundTint="#1E3A5F"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="10dp"
+                        android:text="2. Tipe Data"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnTopic4"
-                android:layout_width="match_parent"
-                android:layout_height="42dp"
-                android:backgroundTint="#1E3A5F"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="10dp"
-                android:text="5. Perulangan"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/btnTopic2"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginBottom="4dp"
+                        android:backgroundTint="#1E3A5F"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="10dp"
+                        android:text="3. Operator"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnTopic3"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginBottom="4dp"
+                        android:backgroundTint="#1E3A5F"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="10dp"
+                        android:text="4. Percabangan"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnTopic4"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:backgroundTint="#1E3A5F"
+                        android:gravity="start|center_vertical"
+                        android:paddingHorizontal="10dp"
+                        android:text="5. Perulangan"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </ScrollView>
+
         </LinearLayout>
 
         <!-- Panel Kanan: Isi Penjelasan & Contoh Kode -->

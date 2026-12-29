@@ -421,6 +421,22 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
+            <!-- Muncul setelah semua level selesai: buka lagi halaman tamat -->
+            <TextView
+                android:id="@+id/btnGameFinish"
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginBottom="12dp"
+                android:background="#F59E0B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🏆 Game Tamat! Lihat Hasil Akhir"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
         </LinearLayout>
     </ScrollView>
 

@@ -2,11 +2,8 @@ package com.example.gameedukasi
 
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -181,23 +178,5 @@ class MateriActivity : AppCompatActivity() {
         btnNext.alpha = if (index < materiList.size - 1) 1.0f else 0.4f
     }
 
-    private fun hideSystemUI() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                window.insetsController?.let { controller ->
-                    controller.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-                    controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-                }
-            } else {
-                @Suppress("DEPRECATION")
-                window.decorView.systemUiVisibility = (
-                        View.SYSTEM_UI_FLAG_FULLSCREEN
-                                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        )
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
+    private fun hideSystemUI() = hideSystemUIFullscreen()   // satu aturan untuk semua versi Android (UiExt.kt)
 }

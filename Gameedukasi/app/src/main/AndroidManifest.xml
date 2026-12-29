@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".CodeAdventureApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -59,6 +60,13 @@
         <!-- Area Eksplorasi Kampus UKDC & Dialog Misi -->
         <activity
             android:name=".MapActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            tools:ignore="LockedOrientationActivity" />
+
+        <!-- Halaman Tamat (hasil akhir setelah Level 6) -->
+        <activity
+            android:name=".GameFinishActivity"
             android:exported="false"
             android:screenOrientation="landscape"
             tools:ignore="LockedOrientationActivity" />

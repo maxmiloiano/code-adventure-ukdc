@@ -4,7 +4,6 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.AnimationDrawable
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -12,8 +11,6 @@ import android.os.SystemClock
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageButton
@@ -68,6 +65,7 @@ class MapActivity : AppCompatActivity() {
 
     // Komponen Overlay Detail Misi
     private lateinit var missionDetailOverlay: FrameLayout
+    private lateinit var scrollMissionDetail: View
     private lateinit var btnBackMissionDetail: ImageButton
     private lateinit var tvDetailMissionTitle: TextView
     private lateinit var tvDetailMissionSub: TextView
@@ -116,6 +114,8 @@ class MapActivity : AppCompatActivity() {
     private var currentArea = 0
     private var currentFloor = 1
     private var activeKelasLt4Name = "VL 4C - Ruang Kelas Sedang"
+    private var activeRoomLt5 = 0   // urutan di floor5Rooms, dipakai area 38
+    private var activeRoomLt6 = 0   // urutan di floor6Rooms, dipakai area 39
 
     // Pelacakan Tugas Misi Level 1 (Kontrol + Jelajah Semua Lantai 1 s/d 9 UKDC)
     private var taskMoved = false
@@ -706,7 +706,7 @@ class MapActivity : AppCompatActivity() {
         val topWalkLimitY = when (currentArea) {
             0 -> canvasH * 0.60f
             19, 20, 21, 22, 23, 24, 25, 26, 27 -> canvasH * 0.56f
-            28, 37 -> canvasH * 0.56f // Vidya Loka Lt. 7 & Lt. 6
+            28, 37, 38, 39 -> canvasH * 0.56f // Vidya Loka Lt. 7 & Lt. 6, ruangan Lt. 5 & Lt. 6
             else -> canvasH * 0.54f
         }
         val minTransY = topWalkLimitY - imgPlayer.bottom.toFloat()
@@ -831,6 +831,8 @@ class MapActivity : AppCompatActivity() {
 
         // Bind Overlay Detail Misi
         missionDetailOverlay = findViewById(R.id.missionDetailOverlay)
+        scrollMissionDetail = findViewById(R.id.scrollMissionDetail)
+        findViewById<View>(R.id.cardMissionDetail).capWidthToScreen()
         btnBackMissionDetail = findViewById(R.id.btnBackMissionDetail)
         tvDetailMissionTitle = findViewById(R.id.tvDetailMissionTitle)
         tvDetailMissionSub = findViewById(R.id.tvDetailMissionSub)
@@ -1023,7 +1025,7 @@ class MapActivity : AppCompatActivity() {
             finish()
         }
 
-        dialog.show()
+        dialog.showImmersive(this)
         dialog.fitToScreen(this)
     }
 
@@ -1437,6 +1439,8 @@ class MapActivity : AppCompatActivity() {
             else -> "✔ Tantangan selesai\n• Kembali ke ${npc.name}"
         }
 
+        tvLocationTitle.visibility = View.INVISIBLE   // agar judul DETAIL MISI tidak tertutup
+        scrollMissionDetail.scrollTo(0, 0)
         missionDetailOverlay.visibility = View.VISIBLE
     }
 
@@ -1458,6 +1462,7 @@ class MapActivity : AppCompatActivity() {
         val state = if (visible) View.VISIBLE else View.GONE
         joystickView.visibility = state
         actionButtonsContainer.visibility = state
+        tvLocationTitle.visibility = View.VISIBLE
     }
 
     // =========================================================================
@@ -1472,8 +1477,8 @@ class MapActivity : AppCompatActivity() {
             2, 4, 5, 6, 7 -> if (areaId == 4) currentFloor else 2
             8, 9, 10 -> 3
             11, 12, 19, 20, 21, 22, 23, 24, 25, 26, 27 -> 4
-            13, 14 -> 5
-            15, 16, 37 -> 6
+            13, 14, 38 -> 5
+            15, 16, 37, 39 -> 6
             17, 18, 28 -> 7
             29, 30 -> 8
             31, 32 -> 9
@@ -1586,10 +1591,21 @@ class MapActivity : AppCompatActivity() {
         // Hilangkan background putih kotak bawaan dialog agar CardView membulat sempurna
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        dialogView.findViewById<Button>(R.id.btnDialogNextLevel).setOnClickListener {
+        // Level 6 adalah level terakhir: tombol hijau membuka halaman tamat
+        val gameFinished = levelCompleted == 6 && GameFinishActivity.isGameFinished(this)
+        val btnNextLevel = dialogView.findViewById<Button>(R.id.btnDialogNextLevel)
+        if (gameFinished) {
+            btnNextLevel.text = "🏆 Lihat Hasil Akhir"
+        } else if (levelCompleted == 6) {
+            btnNextLevel.visibility = View.GONE
+        }
+
+        btnNextLevel.setOnClickListener {
             SoundManager.playSfx(this, SoundManager.SfxType.CLICK)
             dialog.dismiss()
-            if (levelCompleted < 6) {
+            if (gameFinished) {
+                startActivity(Intent(this, GameFinishActivity::class.java))
+            } else if (levelCompleted < 6) {
                 Toast.makeText(
                     this,
                     "Level ${levelCompleted + 1} sekarang terbuka di Pilih Level!",
@@ -1605,7 +1621,7 @@ class MapActivity : AppCompatActivity() {
             finish()
         }
 
-        dialog.show()
+        dialog.showImmersive(this)
         dialog.fitToScreen(this)
     }
 
@@ -1647,17 +1663,18 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun showFloor4RoomDetail(code: String, name: String) {
-        AlertDialog.Builder(this)
-            .setTitle("📍 $code")
-            .setMessage("Anda berada di depan $name ($code) - Lantai 4 Gedung Utama UKDC.\nTekan tombol '🚪 MENU LOBBY (LT. 4)' untuk masuk ke ruangan.")
-            .setPositiveButton("Buka Daftar Ruangan") { _, _ ->
-                showFloor4RoomsDirectory()
-            }
-            .setNegativeButton("Tutup", null)
-            .show()
+        showNavigationDialog(
+            title = "📍 $code",
+            options = arrayOf("🏛️ Buka Daftar Ruangan"),
+            message = "Anda berada di depan $name ($code) - Lantai 4 Gedung Utama UKDC.\nTekan tombol '🚪 MENU LOBBY (LT. 4)' untuk masuk ke ruangan.",
+            closeText = "Tutup"
+        ) {
+            showFloor4RoomsDirectory(onBack = { showFloor4RoomDetail(code, name) })
+        }
     }
 
-    private fun showFloor4RoomsDirectory() {
+    // Tombol back membuka lagi pop up sebelumnya; bawaannya menu navigasi area tempat pemain berada
+    private fun showFloor4RoomsDirectory(onBack: () -> Unit = { handleInteractionButton() }) {
         val roomList = arrayOf(
             "VL 4A — Ruang Inkubator Bisnis",
             "VL 4B — Ruang Biro Kemahasiswaan & Alumni",
@@ -1672,34 +1689,104 @@ class MapActivity : AppCompatActivity() {
             "VL 4K — Ruang Lab. Komputer (👨‍🏫 Pak Ryan)"
         )
 
-        AlertDialog.Builder(this)
-            .setTitle("🏛️ Daftar Ruangan Lantai 4 (Vidya Loka)")
-            .setItems(roomList) { _, which ->
-                when (which) {
-                    0 -> enterRoom(27, "VL 4A - Ruang Inkubator Bisnis")
-                    1 -> enterRoom(26, "VL 4B - Ruang Biro Kemahasiswaan & Alumni")
-                    2 -> {
-                        activeKelasLt4Name = "VL 4C - Ruang Kelas Sedang"
-                        enterRoom(21, activeKelasLt4Name)
-                    }
-                    3 -> enterRoom(23, "VL 4D - Ruang Biro Administrasi Akademik")
-                    4 -> enterRoom(24, "VL 4E - Ruang Biro Administrasi Keuangan")
-                    5 -> enterRoom(22, "VL 4F - Ruang Laboratorium Hardware Komputer")
-                    6 -> enterRoom(25, "VL 4G - Ruang Pusat Teknologi Informasi & Komunikasi (PUSTIK)")
-                    7 -> {
-                        activeKelasLt4Name = "VL 4H - Ruang Kelas Sedang"
-                        enterRoom(21, activeKelasLt4Name)
-                    }
-                    8 -> {
-                        activeKelasLt4Name = "VL 4I - Ruang Kelas Sedang"
-                        enterRoom(21, activeKelasLt4Name)
-                    }
-                    9 -> enterRoom(20, "VL 4J - Ruang Laboratorium Komputer")
-                    10 -> enterRoom(19, "VL 4K - Ruang Lab. Komputer")
+        showNavigationDialog(
+            "🏛️ DAFTAR RUANGAN LANTAI 4 (VIDYA LOKA)",
+            roomList,
+            closeText = "Tutup",
+            onBack = onBack
+        ) { which ->
+            when (which) {
+                0 -> enterRoom(27, "VL 4A - Ruang Inkubator Bisnis")
+                1 -> enterRoom(26, "VL 4B - Ruang Biro Kemahasiswaan & Alumni")
+                2 -> {
+                    activeKelasLt4Name = "VL 4C - Ruang Kelas Sedang"
+                    enterRoom(21, activeKelasLt4Name)
                 }
+                3 -> enterRoom(23, "VL 4D - Ruang Biro Administrasi Akademik")
+                4 -> enterRoom(24, "VL 4E - Ruang Biro Administrasi Keuangan")
+                5 -> enterRoom(22, "VL 4F - Ruang Laboratorium Hardware Komputer")
+                6 -> enterRoom(25, "VL 4G - Ruang Pusat Teknologi Informasi & Komunikasi (PUSTIK)")
+                7 -> {
+                    activeKelasLt4Name = "VL 4H - Ruang Kelas Sedang"
+                    enterRoom(21, activeKelasLt4Name)
+                }
+                8 -> {
+                    activeKelasLt4Name = "VL 4I - Ruang Kelas Sedang"
+                    enterRoom(21, activeKelasLt4Name)
+                }
+                9 -> enterRoom(20, "VL 4J - Ruang Laboratorium Komputer")
+                10 -> enterRoom(19, "VL 4K - Ruang Lab. Komputer")
             }
-            .setNegativeButton("Tutup", null)
-            .show()
+        }
+    }
+
+    // Ruangan Lantai 5 (area 38). Urutan gambar latar harus sama dengan urutan ruangan.
+    private val floor5Rooms = listOf(
+        "VL 5A" to "Ruang Kelas Kecil",
+        "VL 5B" to "Ruang Kelas Kecil",
+        "VL 5C" to "Ruang Dosen Prodi Akuntansi",
+        "VL 5D" to "Ruang Kelas Sedang",
+        "VL 5E" to "Ruang Kelas Sedang",
+        "VL 5F" to "Ruang Kelas Sedang",
+        "VL 5G" to "Ruang Dosen Prodi Manajemen",
+        "VL 5H" to "Ruang Kelas Sedang",
+        "VL 5I" to "Ruang Kelas Kecil",
+        "VL 5J" to "Ruang Kelas Kecil"
+    )
+    private val floor5Backgrounds = intArrayOf(
+        R.drawable.bg_ukdc_vl5a, R.drawable.bg_ukdc_vl5b, R.drawable.bg_ukdc_vl5c,
+        R.drawable.bg_ukdc_vl5d, R.drawable.bg_ukdc_vl5e, R.drawable.bg_ukdc_vl5f,
+        R.drawable.bg_ukdc_vl5g, R.drawable.bg_ukdc_vl5h, R.drawable.bg_ukdc_vl5i,
+        R.drawable.bg_ukdc_vl5j
+    )
+
+    private fun showFloor5RoomsDirectory() {
+        showRoomsDirectory(floor = 5, rooms = floor5Rooms) { which ->
+            val (code, name) = floor5Rooms[which]
+            activeRoomLt5 = which
+            enterRoom(38, "$code - $name")
+        }
+    }
+
+    // Ruangan Lantai 6 (area 39). Urutan gambar latar harus sama dengan urutan ruangan.
+    private val floor6Rooms = listOf(
+        "VL 6A" to "Ruang Kelas Besar",
+        "VL 6B" to "Ruang Kelas Sedang",
+        "VL 6C" to "Ruang Kelas Sedang",
+        "VL 6D" to "Ruang Kelas Kecil",
+        "VL 6E" to "Ruang Kelas Kecil",
+        "VL 6F" to "Ruang Tugas Akhir",
+        "VL 6G" to "Ruang Laboratorium Arsitektur",
+        "VL 6H" to "Ruang Smart Class",
+        "VL 6I" to "Ruang Kelas Sedang",
+        "VL 6J" to "Ruang Kelas Kecil",
+        "VL 6K" to "Ruang Kelas Kecil"
+    )
+    private val floor6Backgrounds = intArrayOf(
+        R.drawable.bg_ukdc_vl6a, R.drawable.bg_ukdc_vl6b, R.drawable.bg_ukdc_vl6c,
+        R.drawable.bg_ukdc_vl6d, R.drawable.bg_ukdc_vl6e, R.drawable.bg_ukdc_vl6f,
+        R.drawable.bg_ukdc_vl6g, R.drawable.bg_ukdc_vl6h, R.drawable.bg_ukdc_vl6i,
+        R.drawable.bg_ukdc_vl6j, R.drawable.bg_ukdc_vl6k
+    )
+
+    private fun showFloor6RoomsDirectory() {
+        showRoomsDirectory(floor = 6, rooms = floor6Rooms) { which ->
+            val (code, name) = floor6Rooms[which]
+            activeRoomLt6 = which
+            enterRoom(39, "$code - $name")
+        }
+    }
+
+    private fun showRoomsDirectory(floor: Int, rooms: List<Pair<String, String>>, onEnterRoom: (Int) -> Unit) {
+        showNavigationDialog(
+            "🏛️ DAFTAR RUANGAN LANTAI $floor (VIDYA LOKA)",
+            rooms.map { (code, name) -> "$code — $name" }.toTypedArray(),
+            closeText = "Tutup",
+            onBack = { handleInteractionButton() }
+        ) { which ->
+            SoundManager.playSfx(this, SoundManager.SfxType.CLICK)
+            onEnterRoom(which)
+        }
     }
 
     private fun handleInteractionButton() {
@@ -1888,7 +1975,7 @@ class MapActivity : AppCompatActivity() {
                 }
             }
             3 -> {
-                showNavigationMenu(arrayOf("🛗 Masuk Lift (Pilih Lantai)", "Ke Lorong Tangga (Lt. 1)", "Keluar ke Halaman Depan")) { which ->
+                showNavigationMenu(arrayOf("🛗 Masuk Lift (Pilih Lantai)", "🪜 Ke Lorong Tangga (Lt. 1)", "🌳 Keluar ke Halaman Depan")) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
                     when (which) {
                         0 -> showElevatorFloorDialog()
@@ -1905,7 +1992,7 @@ class MapActivity : AppCompatActivity() {
                 }
             }
             4 -> {
-                showNavigationMenu(arrayOf("🛗 Masuk Lift (Pilih Lantai)", "Ke Lorong Tangga", "Keluar ke Halaman Depan")) { which ->
+                showNavigationMenu(arrayOf("🛗 Masuk Lift (Pilih Lantai)", "🪜 Ke Lorong Tangga", "🌳 Keluar ke Halaman Depan")) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
                     when (which) {
                         0 -> showElevatorFloorDialog()
@@ -1969,8 +2056,8 @@ class MapActivity : AppCompatActivity() {
                     arrayOf(
                         "🏛️ Masuk Vidya Loka (Lt. 3)",
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 3)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 3)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2029,8 +2116,8 @@ class MapActivity : AppCompatActivity() {
                     arrayOf(
                         "🏛️ Lihat Daftar Ruangan Lt. 4 (VL 4A - VL 4K)",
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 4)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 4)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2077,15 +2164,23 @@ class MapActivity : AppCompatActivity() {
                 }
             }
             14 -> {
-                showNavigationMenu(arrayOf("🛗 Masuk Lift (Pilih Lantai)", "Ke Lorong Tangga (Lt. 5)", "Keluar ke Halaman Depan")) { which ->
+                showNavigationMenu(
+                    arrayOf(
+                        "🏛️ Lihat Daftar Ruangan Lt. 5 (VL 5A - VL 5J)",
+                        "🛗 Masuk Lift (Pilih Lantai)",
+                        "🪜 Ke Lorong Tangga (Lt. 5)",
+                        "🌳 Keluar ke Halaman Depan"
+                    )
+                ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
                     when (which) {
-                        0 -> showElevatorFloorDialog()
-                        1 -> {
+                        0 -> showFloor5RoomsDirectory()
+                        1 -> showElevatorFloorDialog()
+                        2 -> {
                             currentArea = 13
                             updateAreaBackground(playDoorSfx = true)
                         }
-                        2 -> {
+                        3 -> {
                             currentArea = 0
                             updateAreaBackground(playDoorSfx = true)
                         }
@@ -2125,8 +2220,8 @@ class MapActivity : AppCompatActivity() {
                     arrayOf(
                         "🏛️ Masuk Vidya Loka (Lt. 6)",
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 6)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 6)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2148,13 +2243,25 @@ class MapActivity : AppCompatActivity() {
                     }
                 }
             }
-            // Vidya Loka Lantai 6 -> Kembali ke Lobby Lift Lt. 6 (Ruang Kelas)
+            // Vidya Loka Lantai 6: daftar ruangan, atau kembali ke Lobby Lift Lt. 6 (Ruang Kelas)
             37 -> {
-                areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
-                currentFloor = 6
-                currentArea = 16
-                updateAreaBackground(playDoorSfx = true)
-                Toast.makeText(this, "Kembali ke Lobby Lift Lt. 6 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
+                showNavigationMenu(
+                    arrayOf(
+                        "🏛️ Lihat Daftar Ruangan Lt. 6 (VL 6A - VL 6K)",
+                        "⬅️ Keluar Vidya Loka"
+                    )
+                ) { which ->
+                    areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
+                    when (which) {
+                        0 -> showFloor6RoomsDirectory()
+                        1 -> {
+                            currentFloor = 6
+                            currentArea = 16
+                            updateAreaBackground(playDoorSfx = true)
+                            Toast.makeText(this, "Kembali ke Lobby Lift Lt. 6 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
             }
             17 -> {
                 showNavigationMenu(
@@ -2189,8 +2296,8 @@ class MapActivity : AppCompatActivity() {
                     arrayOf(
                         "🏛️ Masuk Vidya Loka (Lt. 7)",
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 7)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 7)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2218,6 +2325,22 @@ class MapActivity : AppCompatActivity() {
                 currentArea = 12
                 updateAreaBackground(playDoorSfx = true)
                 Toast.makeText(this, "Kembali ke Lobby Lift Lt. 4", Toast.LENGTH_SHORT).show()
+            }
+            // Ruangan Lt. 5 (VL 5A - VL 5J) -> Kembali ke Lobby Lift Lt. 5 (Ruang Kelas)
+            38 -> {
+                areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
+                currentFloor = 5
+                currentArea = 14
+                updateAreaBackground(playDoorSfx = true)
+                Toast.makeText(this, "Kembali ke Lobby Lift Lt. 5 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
+            }
+            // Ruangan Lt. 6 (VL 6A - VL 6K) -> Kembali ke Vidya Loka Lantai 6
+            39 -> {
+                areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
+                currentFloor = 6
+                currentArea = 37
+                updateAreaBackground(playDoorSfx = true)
+                Toast.makeText(this, "Kembali ke Vidya Loka Lantai 6", Toast.LENGTH_SHORT).show()
             }
             // Vidya Loka Lantai 7 -> Kembali ke Lobby Lift Lt. 7 (Ruang Dosen)
             28 -> {
@@ -2261,8 +2384,8 @@ class MapActivity : AppCompatActivity() {
                 showNavigationMenu(
                     arrayOf(
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 8)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 8)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2309,8 +2432,8 @@ class MapActivity : AppCompatActivity() {
                 showNavigationMenu(
                     arrayOf(
                         "🛗 Masuk Lift (Pilih Lantai)",
-                        "Ke Lorong Tangga (Lt. 9)",
-                        "Keluar ke Halaman Depan"
+                        "🪜 Ke Lorong Tangga (Lt. 9)",
+                        "🌳 Keluar ke Halaman Depan"
                     )
                 ) { which ->
                     areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
@@ -2332,14 +2455,10 @@ class MapActivity : AppCompatActivity() {
     }
 
     private fun showNavigationMenu(options: Array<String>, onSelect: (Int) -> Unit) {
-        AlertDialog.Builder(this)
-            .setTitle("Pilih Navigasi Area")
-            .setItems(options) { _, which ->
-                SoundManager.playSfx(this, SoundManager.SfxType.CLICK)
-                onSelect(which)
-            }
-            .setNegativeButton("Batal", null)
-            .show()
+        showNavigationDialog("🧭 PILIH NAVIGASI AREA", options) { which ->
+            SoundManager.playSfx(this, SoundManager.SfxType.CLICK)
+            onSelect(which)
+        }
     }
 
     private fun showElevatorFloorDialog() {
@@ -2355,53 +2474,49 @@ class MapActivity : AppCompatActivity() {
             "Lantai 9 (Tribun)"
         )
 
-        AlertDialog.Builder(this)
-            .setTitle("🛗 Pilih Lantai Tujuan")
-            .setItems(floors) { _, which ->
-                areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
-                currentFloor = which + 1
-                when (currentFloor) {
-                    1 -> {
-                        currentArea = 3
-                        Toast.makeText(this, "Tiba di Area Lift Utama (Lantai 1)", Toast.LENGTH_SHORT).show()
-                    }
-                    3 -> {
-                        currentArea = 9
-                        Toast.makeText(this, "Tiba di Lobby Lift Lantai 3 (Vidya Loka Lantai 3)", Toast.LENGTH_SHORT).show()
-                    }
-                    4 -> {
-                        currentArea = 12
-                        Toast.makeText(this, "Tiba di Lobby Lift Lantai 4 (PUSTIK & Ruang Kelas)", Toast.LENGTH_SHORT).show()
-                    }
-                    5 -> {
-                        currentArea = 14
-                        Toast.makeText(this, "Tiba di Lobby Lift Lantai 5 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
-                    }
-                    6 -> {
-                        currentArea = 16
-                        Toast.makeText(this, "Tiba di Lobby Lift Lantai 6 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
-                    }
-                    7 -> {
-                        currentArea = 18
-                        Toast.makeText(this, "Tiba di Lobby Lift Lt. 7 (Ruang Dosen)", Toast.LENGTH_SHORT).show()
-                    }
-                    8 -> {
-                        currentArea = 30
-                        Toast.makeText(this, "Tiba di Lobby Lift Lt. 8 (Lapangan)", Toast.LENGTH_SHORT).show()
-                    }
-                    9 -> {
-                        currentArea = 32
-                        Toast.makeText(this, "Tiba di Lobby Lift Lt. 9 (Tribun)", Toast.LENGTH_SHORT).show()
-                    }
-                    else -> {
-                        currentArea = 4
-                        Toast.makeText(this, "Tiba di Lobby Lift Lantai $currentFloor", Toast.LENGTH_SHORT).show()
-                    }
+        showNavigationDialog("🛗 PILIH LANTAI TUJUAN", floors, onBack = { handleInteractionButton() }) { which ->
+            areaTransitionCooldownUntil = SystemClock.elapsedRealtime() + 900L
+            currentFloor = which + 1
+            when (currentFloor) {
+                1 -> {
+                    currentArea = 3
+                    Toast.makeText(this, "Tiba di Area Lift Utama (Lantai 1)", Toast.LENGTH_SHORT).show()
                 }
-                updateAreaBackground(playDoorSfx = true)
+                3 -> {
+                    currentArea = 9
+                    Toast.makeText(this, "Tiba di Lobby Lift Lantai 3 (Vidya Loka Lantai 3)", Toast.LENGTH_SHORT).show()
+                }
+                4 -> {
+                    currentArea = 12
+                    Toast.makeText(this, "Tiba di Lobby Lift Lantai 4 (PUSTIK & Ruang Kelas)", Toast.LENGTH_SHORT).show()
+                }
+                5 -> {
+                    currentArea = 14
+                    Toast.makeText(this, "Tiba di Lobby Lift Lantai 5 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
+                }
+                6 -> {
+                    currentArea = 16
+                    Toast.makeText(this, "Tiba di Lobby Lift Lantai 6 (Ruang Kelas)", Toast.LENGTH_SHORT).show()
+                }
+                7 -> {
+                    currentArea = 18
+                    Toast.makeText(this, "Tiba di Lobby Lift Lt. 7 (Ruang Dosen)", Toast.LENGTH_SHORT).show()
+                }
+                8 -> {
+                    currentArea = 30
+                    Toast.makeText(this, "Tiba di Lobby Lift Lt. 8 (Lapangan)", Toast.LENGTH_SHORT).show()
+                }
+                9 -> {
+                    currentArea = 32
+                    Toast.makeText(this, "Tiba di Lobby Lift Lt. 9 (Tribun)", Toast.LENGTH_SHORT).show()
+                }
+                else -> {
+                    currentArea = 4
+                    Toast.makeText(this, "Tiba di Lobby Lift Lantai $currentFloor", Toast.LENGTH_SHORT).show()
+                }
             }
-            .setNegativeButton("Batal", null)
-            .show()
+            updateAreaBackground(playDoorSfx = true)
+        }
     }
 
     private fun updateAreaBackground(playDoorSfx: Boolean = false) {
@@ -2511,6 +2626,18 @@ class MapActivity : AppCompatActivity() {
                 tvLocationTitle.text = "Lokasi: Lobby Lift Lt. 5 (Ruang Kelas)"
                 btnEnter.text = "🚪 MENU LOBBY (LT. 5)"
             }
+            38 -> {
+                val (code, name) = floor5Rooms[activeRoomLt5]
+                mapLayout.setBackgroundResource(floor5Backgrounds[activeRoomLt5])
+                tvLocationTitle.text = "Lokasi: $code - $name"
+                btnEnter.text = "⬅️ KELUAR RUANGAN"
+            }
+            39 -> {
+                val (code, name) = floor6Rooms[activeRoomLt6]
+                mapLayout.setBackgroundResource(floor6Backgrounds[activeRoomLt6])
+                tvLocationTitle.text = "Lokasi: $code - $name"
+                btnEnter.text = "⬅️ KELUAR RUANGAN"
+            }
             15 -> {
                 mapLayout.setBackgroundResource(R.drawable.bg_ukdc_stairs_lobby6)
                 tvLocationTitle.text = "Lokasi: Lobby Tangga (Lt. 6)"
@@ -2524,7 +2651,7 @@ class MapActivity : AppCompatActivity() {
             37 -> {
                 mapLayout.setBackgroundResource(R.drawable.bg_ukdc_vidyaloka6)
                 tvLocationTitle.text = "Lokasi: Vidya Loka Lantai 6"
-                btnEnter.text = "⬅️ KELUAR VIDYA LOKA"
+                btnEnter.text = "🏛️ MENU VIDYA LOKA (LT. 6)"
             }
             17 -> {
                 mapLayout.setBackgroundResource(R.drawable.bg_ukdc_stairs_lobby7)
@@ -2624,23 +2751,5 @@ class MapActivity : AppCompatActivity() {
         typewriterHandler.removeCallbacks(typewriterRunnable)
     }
 
-    private fun hideSystemUI() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                window.insetsController?.let { controller ->
-                    controller.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-                    controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-                }
-            } else {
-                @Suppress("DEPRECATION")
-                window.decorView.systemUiVisibility = (
-                        View.SYSTEM_UI_FLAG_FULLSCREEN
-                                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        )
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
+    private fun hideSystemUI() = hideSystemUIFullscreen()   // satu aturan untuk semua versi Android (UiExt.kt)
 }

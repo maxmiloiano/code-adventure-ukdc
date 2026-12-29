@@ -539,10 +539,11 @@
         android:clickable="true"
         android:elevation="16dp"
         android:focusable="true"
-        android:paddingVertical="12dp"
+        android:paddingVertical="8dp"
         android:visibility="gone">
 
         <LinearLayout
+            android:id="@+id/cardMissionDetail"
             android:layout_width="540dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -584,179 +585,193 @@
                     android:layout_height="36dp" />
             </LinearLayout>
 
-            <LinearLayout
+            <ScrollView
+                android:id="@+id/scrollMissionDetail"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="#152E54"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp">
-
-                <TextView
-                    android:id="@+id/tvDetailMissionTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="Mengenal Variabel"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvDetailMissionSub"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:gravity="center"
-                    android:text="Bantu Dosen Informatika menyelesaikan tugas untuk memahami konsep variabel."
-                    android:textColor="#CBD5E1"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="#F8FAFC"
-                android:orientation="vertical"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="8dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
-                    android:text="🎯 Daftar Tujuan Misi:"
-                    android:textColor="#0F172A"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fadeScrollbars="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:background="#EFF6FF"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp">
+                    android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvCheckTask1"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="#15803D"
-                        android:gravity="center"
-                        android:text="✔"
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvObjective1"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Bicara dengan Dosen Informatika"
-                        android:textColor="#0F172A"
-                        android:textSize="11.5sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:background="#EFF6FF"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp">
-
-                    <TextView
-                        android:id="@+id/tvCheckTask2"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="#CBD5E1"
+                        android:layout_marginTop="8dp"
+                        android:background="#152E54"
                         android:gravity="center"
-                        android:text=""
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
 
-                    <TextView
-                        android:id="@+id/tvObjective2"
-                        android:layout_width="wrap_content"
+                        <TextView
+                            android:id="@+id/tvDetailMissionTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="Mengenal Variabel"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDetailMissionSub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center"
+                            android:text="Bantu Dosen Informatika menyelesaikan tugas untuk memahami konsep variabel."
+                            android:textColor="#CBD5E1"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Pelajari materi variabel"
-                        android:textColor="#334155"
-                        android:textSize="11.5sp" />
+                        android:layout_marginTop="8dp"
+                        android:background="#F8FAFC"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="5dp"
+                            android:text="🎯 Daftar Tujuan Misi:"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:background="#EFF6FF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp">
+
+                            <TextView
+                                android:id="@+id/tvCheckTask1"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="#15803D"
+                                android:gravity="center"
+                                android:text="✔"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvObjective1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Bicara dengan Dosen Informatika"
+                                android:textColor="#0F172A"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:background="#EFF6FF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp">
+
+                            <TextView
+                                android:id="@+id/tvCheckTask2"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="#CBD5E1"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvObjective2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Pelajari materi variabel"
+                                android:textColor="#334155"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:background="#EFF6FF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp">
+
+                            <TextView
+                                android:id="@+id/tvCheckTask3"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="#CBD5E1"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvObjective3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Selesaikan tantangan pemrograman"
+                                android:textColor="#334155"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="#EFF6FF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="4dp">
+
+                            <TextView
+                                android:id="@+id/tvCheckTask4"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="#CBD5E1"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvObjective4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:text="Kembali ke Dosen Informatika"
+                                android:textColor="#334155"
+                                android:textSize="11.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:background="#EFF6FF"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp">
-
-                    <TextView
-                        android:id="@+id/tvCheckTask3"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="#CBD5E1"
-                        android:gravity="center"
-                        android:text=""
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvObjective3"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Selesaikan tantangan pemrograman"
-                        android:textColor="#334155"
-                        android:textSize="11.5sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="#EFF6FF"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp">
-
-                    <TextView
-                        android:id="@+id/tvCheckTask4"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="#CBD5E1"
-                        android:gravity="center"
-                        android:text=""
-                        android:textColor="#FFFFFF"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvObjective4"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="Kembali ke Dosen Informatika"
-                        android:textColor="#334155"
-                        android:textSize="11.5sp" />
-                </LinearLayout>
-            </LinearLayout>
+            </ScrollView>
 
             <LinearLayout
                 android:layout_width="match_parent"

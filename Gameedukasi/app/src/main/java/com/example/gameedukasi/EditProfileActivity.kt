@@ -63,7 +63,7 @@ class EditProfileActivity : AppCompatActivity() {
                     }
                 }
                 .setNegativeButton("Batal", null)
-                .show()
+                .showImmersive(this)
         }
 
         findViewById<View>(R.id.rowChangePassword).setOnClickListener {
@@ -124,7 +124,7 @@ class EditProfileActivity : AppCompatActivity() {
                     }
             }
             .setNegativeButton("Batal", null)
-            .show()
+            .showImmersive(this)
     }
 
     private fun saveProfile() {
